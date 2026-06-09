@@ -1,0 +1,15 @@
+# Build output (CMake)
+Viry3D-master/build/
+
+# Downloaded source archive
+viry3d.tar.gz
+
+# macOS system files
+.DS_Store
+
+# Xcode user data
+*.xcworkspace/
+*.xcuserdata/
+
+# Claude Code development files
+.claude-goal/
