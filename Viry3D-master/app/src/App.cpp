@@ -18,16 +18,19 @@
 #include "AppImplementUnityChan.h"
 #include "AppImplementGLES2.h"
 #include "AppRenderingDemo.h"
+#include "AppFightingDemo.h"
+#include "AppMotionCaptureDemo.h"
+#include "AppMultiFightDemo.h"
 
 namespace Viry3D
 {
     App::App()
     {
-        m_implement = RefMake<AppRenderingDemo>();
+        m_implement = RefMake<AppMultiFightDemo>();
     }
 
     void App::Update()
     {
-        RefCast<AppRenderingDemo>(m_implement)->Update();
+        RefCast<AppMultiFightDemo>(m_implement)->Update();
     }
 }

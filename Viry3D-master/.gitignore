@@ -10,6 +10,7 @@
 local.properties
 viry3d.lib
 build
+build_mac
 .vs
 .gradle
 .idea
@@ -17,7 +18,21 @@ Debug
 Release
 unity/Library
 unity/Temp
+unity/Logs
 export out
 export out.meta
 .DS_Store
 xcuserdata
+*.xcworkspace
+*.xcuserdata
+CMakeCache.txt
+CMakeFiles
+cmake_install.cmake
+Makefile
+*.o
+*.a
+*.dylib
+*.so
+*.exe
+lib/src/old/
+*.app

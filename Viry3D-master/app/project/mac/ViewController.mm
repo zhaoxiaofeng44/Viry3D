@@ -25,10 +25,14 @@ using namespace Viry3D;
 
 extern Vector<Touch> g_input_touches;
 extern List<Touch> g_input_touch_buffer;
+extern bool g_key_down[(int) KeyCode::COUNT];
+extern bool g_key[(int) KeyCode::COUNT];
+extern bool g_key_up[(int) KeyCode::COUNT];
 extern bool g_mouse_button_down[3];
 extern bool g_mouse_button_up[3];
 extern Vector3 g_mouse_position;
 extern bool g_mouse_button_held[3];
+extern float g_mouse_scroll_wheel;
 
 struct MouseEvent
 {
@@ -37,6 +41,177 @@ struct MouseEvent
 };
 
 static bool g_mouse_down = false;
+
+static int MacKeyCodeToViry3D(unsigned short keyCode) {
+    switch (keyCode) {
+        case 0x00: return (int) KeyCode::A;
+        case 0x01: return (int) KeyCode::S;
+        case 0x02: return (int) KeyCode::D;
+        case 0x03: return (int) KeyCode::F;
+        case 0x04: return (int) KeyCode::H;
+        case 0x05: return (int) KeyCode::G;
+        case 0x06: return (int) KeyCode::Z;
+        case 0x07: return (int) KeyCode::X;
+        case 0x08: return (int) KeyCode::C;
+        case 0x09: return (int) KeyCode::V;
+        case 0x0B: return (int) KeyCode::B;
+        case 0x0C: return (int) KeyCode::Q;
+        case 0x0D: return (int) KeyCode::W;
+        case 0x0E: return (int) KeyCode::E;
+        case 0x0F: return (int) KeyCode::R;
+        case 0x10: return (int) KeyCode::Y;
+        case 0x11: return (int) KeyCode::T;
+        case 0x12: return (int) KeyCode::Alpha1;
+        case 0x13: return (int) KeyCode::Alpha2;
+        case 0x14: return (int) KeyCode::Alpha3;
+        case 0x15: return (int) KeyCode::Alpha4;
+        case 0x16: return (int) KeyCode::Alpha6;
+        case 0x17: return (int) KeyCode::Alpha5;
+        case 0x19: return (int) KeyCode::Alpha9;
+        case 0x1A: return (int) KeyCode::Alpha7;
+        case 0x1C: return (int) KeyCode::Alpha8;
+        case 0x18: return (int) KeyCode::Equals;
+        case 0x1B: return (int) KeyCode::Minus;
+        case 0x1D: return (int) KeyCode::Alpha0;
+        case 0x1F: return (int) KeyCode::O;
+        case 0x20: return (int) KeyCode::U;
+        case 0x22: return (int) KeyCode::I;
+        case 0x23: return (int) KeyCode::P;
+        case 0x24: return (int) KeyCode::Return;
+        case 0x25: return (int) KeyCode::L;
+        case 0x26: return (int) KeyCode::J;
+        case 0x28: return (int) KeyCode::K;
+        case 0x2C: return (int) KeyCode::Slash;
+        case 0x2D: return (int) KeyCode::N;
+        case 0x2E: return (int) KeyCode::M;
+        case 0x30: return (int) KeyCode::Tab;
+        case 0x31: return (int) KeyCode::Space;
+        case 0x33: return (int) KeyCode::Backspace;
+        case 0x35: return (int) KeyCode::Escape;
+        case 0x41: return (int) KeyCode::KeypadPeriod;
+        case 0x43: return (int) KeyCode::KeypadMultiply;
+        case 0x45: return (int) KeyCode::KeypadPlus;
+        case 0x4B: return (int) KeyCode::KeypadDivide;
+        case 0x4C: return (int) KeyCode::KeypadEnter;
+        case 0x4E: return (int) KeyCode::KeypadMinus;
+        case 0x51: return (int) KeyCode::KeypadEquals;
+        case 0x52: return (int) KeyCode::Keypad0;
+        case 0x53: return (int) KeyCode::Keypad1;
+        case 0x54: return (int) KeyCode::Keypad2;
+        case 0x55: return (int) KeyCode::Keypad3;
+        case 0x56: return (int) KeyCode::Keypad4;
+        case 0x57: return (int) KeyCode::Keypad5;
+        case 0x58: return (int) KeyCode::Keypad6;
+        case 0x59: return (int) KeyCode::Keypad7;
+        case 0x5B: return (int) KeyCode::Keypad8;
+        case 0x5C: return (int) KeyCode::Keypad9;
+        case 0x7B: return (int) KeyCode::LeftArrow;
+        case 0x7C: return (int) KeyCode::RightArrow;
+        case 0x7D: return (int) KeyCode::DownArrow;
+        case 0x7E: return (int) KeyCode::UpArrow;
+        case 0x75: return (int) KeyCode::Delete;
+        case 0x7A: return (int) KeyCode::F1;
+        case 0x78: return (int) KeyCode::F2;
+        case 0x63: return (int) KeyCode::F3;
+        case 0x76: return (int) KeyCode::F4;
+        case 0x60: return (int) KeyCode::F5;
+        case 0x61: return (int) KeyCode::F6;
+        case 0x62: return (int) KeyCode::F7;
+        case 0x64: return (int) KeyCode::F8;
+        case 0x65: return (int) KeyCode::F9;
+        case 0x6D: return (int) KeyCode::F10;
+        case 0x67: return (int) KeyCode::F11;
+        case 0x6F: return (int) KeyCode::F12;
+        default: return -1;
+    }
+}
+
+@interface GameView : NSView
+@end
+
+@implementation GameView
+
+- (BOOL)acceptsFirstResponder {
+    return YES;
+}
+
+- (void)keyDown:(NSEvent*)event {
+    int key = MacKeyCodeToViry3D([event keyCode]);
+    if (key >= 0 && !g_key[key]) {
+        g_key_down[key] = true;
+        g_key[key] = true;
+    }
+}
+
+- (void)keyUp:(NSEvent*)event {
+    int key = MacKeyCodeToViry3D([event keyCode]);
+    if (key >= 0) {
+        g_key_up[key] = true;
+        g_key[key] = false;
+    }
+}
+
+- (void)flagsChanged:(NSEvent*)event {
+    unsigned int flags = [event modifierFlags] & NSEventModifierFlagDeviceIndependentFlagsMask;
+
+    bool ctrl = flags & NSEventModifierFlagControl;
+    bool shift = flags & NSEventModifierFlagShift;
+    bool alt = flags & NSEventModifierFlagOption;
+
+    if (ctrl) {
+        if (!g_key[(int) KeyCode::LeftControl]) {
+            g_key_down[(int) KeyCode::LeftControl] = true;
+            g_key[(int) KeyCode::LeftControl] = true;
+        }
+    } else {
+        if (g_key[(int) KeyCode::LeftControl]) {
+            g_key_up[(int) KeyCode::LeftControl] = true;
+            g_key[(int) KeyCode::LeftControl] = false;
+        }
+    }
+
+    if (shift) {
+        if (!g_key[(int) KeyCode::LeftShift]) {
+            g_key_down[(int) KeyCode::LeftShift] = true;
+            g_key[(int) KeyCode::LeftShift] = true;
+        }
+    } else {
+        if (g_key[(int) KeyCode::LeftShift]) {
+            g_key_up[(int) KeyCode::LeftShift] = true;
+            g_key[(int) KeyCode::LeftShift] = false;
+        }
+    }
+
+    if (alt) {
+        if (!g_key[(int) KeyCode::LeftAlt]) {
+            g_key_down[(int) KeyCode::LeftAlt] = true;
+            g_key[(int) KeyCode::LeftAlt] = true;
+        }
+    } else {
+        if (g_key[(int) KeyCode::LeftAlt]) {
+            g_key_up[(int) KeyCode::LeftAlt] = true;
+            g_key[(int) KeyCode::LeftAlt] = false;
+        }
+    }
+}
+
+- (void)scrollWheel:(NSEvent*)event {
+    float wheel_dy = 0.0;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+    if (floor(NSAppKitVersionNumber) > NSAppKitVersionNumber10_6) {
+        wheel_dy = [event scrollingDeltaY];
+        if ([event hasPreciseScrollingDeltas]) {
+            wheel_dy *= 0.1f;
+        }
+    } else
+#endif
+    {
+        wheel_dy = [event deltaY];
+    }
+    g_mouse_scroll_wheel = wheel_dy * 0.1f;
+}
+
+@end
 
 @interface FrameHandler : NSObject
 
@@ -77,7 +252,7 @@ static bool g_mouse_down = false;
     int window_width = size.width * scale;
     int window_height = size.height * scale;
     
-    NSView* view = [[NSView alloc] initWithFrame:NSMakeRect(0, 0, size.width, size.height)];
+    GameView* view = [[GameView alloc] initWithFrame:NSMakeRect(0, 0, size.width, size.height)];
     self.view = view;
     
     void* window = nullptr;
@@ -95,6 +270,8 @@ static bool g_mouse_down = false;
 #endif
     
     m_engine = Engine::Create(window, window_width, window_height);
+
+    [m_window makeFirstResponder:view];
 
     m_frame_handler = [FrameHandler new];
     [m_frame_handler setViewController:self];

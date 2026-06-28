@@ -1,8 +1,12 @@
-# Build output (CMake)
-Viry3D-master/build/
-
 # Downloaded source archive
 viry3d.tar.gz
+
+# Build output
+Viry3D-master/build/
+Viry3D-master/build_mac/
+
+# Deprecated / old code
+Viry3D-master/lib/src/old/
 
 # macOS system files
 .DS_Store
@@ -13,3 +17,19 @@ viry3d.tar.gz
 
 # Claude Code development files
 .claude-goal/
+
+# Common build artifacts
+*.o
+*.a
+*.dylib
+*.so
+*.exe
+*.app
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.db
+*.cache
+*.pdb
+*.tmp
