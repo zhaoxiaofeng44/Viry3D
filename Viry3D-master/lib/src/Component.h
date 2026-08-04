@@ -36,6 +36,7 @@ namespace Viry3D
 
     protected:
         virtual void Start() { }
+        virtual void FixedUpdate() { }
         virtual void Update() { }
         virtual void LateUpdate() { }
         virtual void OnTransformDirty() { }

@@ -31,6 +31,7 @@ namespace Viry3D
 		static Scene* Instance();
         Scene();
         virtual ~Scene();
+        void FixedUpdate();
         void Update();
         Ref<GameObject> GetGameObject(const GameObject* obj);
 

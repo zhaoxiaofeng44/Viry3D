@@ -706,6 +706,24 @@ namespace Viry3D
         return obj;
     }
 
+    void Resources::LoadGameObjectAsync(const String& path, std::function<void(const Ref<GameObject>&)> complete)
+    {
+        LoadFileAsync(path, [=](const ByteBuffer& buffer) {
+            Ref<GameObject> obj;
+
+            if (buffer.Size() > 0)
+            {
+                MemoryStream ms(buffer);
+                obj = ReadGameObject(ms, Ref<GameObject>());
+            }
+
+            if (complete)
+            {
+                complete(obj);
+            }
+        });
+    }
+
 	Ref<Mesh> Resources::LoadMesh(const String& path)
 	{
 		Ref<Mesh> mesh;

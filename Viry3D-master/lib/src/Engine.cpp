@@ -36,6 +36,10 @@
 #include "time/Time.h"
 #include "video/VideoDecoder.h"
 #include "Editor.h"
+#include "gameplay/Scheduler.h"
+#include "gameplay/InputManager.h"
+#include "gameplay/EventSystem.h"
+#include "physics/PhysicsWorld.h"
 #include <thread>
 
 #if VR_WINDOWS
@@ -73,7 +77,10 @@ namespace Viry3D
 	class EnginePrivate
 	{
 	public:
-		static constexpr size_t CONFIG_MIN_COMMAND_BUFFERS_SIZE			= 1 * 1024 * 1024;
+		//	flush() only blocks when free space drops below MIN; any single frame that
+		//	allocates more than the free space wraps the ring and corrupts pending
+		//	commands. Skinned scenes with multi-pass materials need headroom well past 1MB.
+		static constexpr size_t CONFIG_MIN_COMMAND_BUFFERS_SIZE			= 8 * 1024 * 1024;
 		static constexpr size_t CONFIG_COMMAND_BUFFERS_SIZE				= 3 * CONFIG_MIN_COMMAND_BUFFERS_SIZE;
 
 		Engine* m_engine;
@@ -97,6 +104,8 @@ namespace Viry3D
         String m_save_path;
         bool m_quit = false;
         Ref<Scene> m_scene;
+        float m_fixed_accumulator = 0;
+        static constexpr float FIXED_DELTA = 1.0f / 60.0f;
         Ref<ThreadPool> m_thread_pool;
         List<Action> m_actions;
         List<Message> m_messages;
@@ -170,6 +179,11 @@ namespace Viry3D
 		{
 			AudioManager::DestroyListener();
             m_scene.reset();
+
+			Scheduler::Clear();
+			EventSystem::Clear();
+			InputManager::Clear();
+			PhysicsWorld::Destroy();
 
 			VideoDecoder::Done();
 			AudioManager::Done();
@@ -260,7 +274,7 @@ namespace Viry3D
 		{
             Time::Update();
             this->ProcessActions();
-            
+
 			++m_frame_id;
 
 			auto& driver = this->GetDriverApi();
@@ -268,6 +282,31 @@ namespace Viry3D
 
 			int64_t monotonic_clock_ns(std::chrono::steady_clock::now().time_since_epoch().count());
 			driver.beginFrame(monotonic_clock_ns, m_frame_id);
+		}
+
+		void RunFixedUpdates()
+		{
+			m_fixed_accumulator += Time::GetDeltaTime();
+
+			int steps = 0;
+			while (m_fixed_accumulator >= FIXED_DELTA && steps < 5)
+			{
+				Time::BeginFixedStep(FIXED_DELTA);
+				m_scene->FixedUpdate();
+				if (PhysicsWorld::Instance())
+				{
+					PhysicsWorld::Instance()->Step(FIXED_DELTA);
+				}
+				Time::EndFixedStep();
+
+				m_fixed_accumulator -= FIXED_DELTA;
+				++steps;
+			}
+
+			if (m_fixed_accumulator > FIXED_DELTA * 5)
+			{
+				m_fixed_accumulator = 0;
+			}
 		}
 
 		void Render()
@@ -606,7 +645,10 @@ namespace Viry3D
         {
             m_private->m_scene = RefMake<Scene>();
         }
+        InputManager::Update();
+        m_private->RunFixedUpdates();
         m_private->m_scene->Update();
+        Scheduler::Update();
         m_private->m_editor->Update();
 
 		m_private->BeginFrame();

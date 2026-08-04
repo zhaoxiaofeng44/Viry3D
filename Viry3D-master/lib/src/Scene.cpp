@@ -57,6 +57,27 @@ namespace Viry3D
         }
 	}
     
+    void Scene::FixedUpdate()
+    {
+		for (auto& i : m_objects)
+		{
+			auto& obj = i.second;
+			if (obj->IsActiveInTree())
+			{
+				obj->FixedUpdate();
+			}
+		}
+
+		for (int i = 0; i < m_added_objects.Size(); ++i)
+		{
+			auto& obj = m_added_objects[i];
+			if (obj->IsActiveInTree())
+			{
+				obj->FixedUpdate();
+			}
+		}
+    }
+
     void Scene::Update()
     {
 		for (auto& i : m_objects)

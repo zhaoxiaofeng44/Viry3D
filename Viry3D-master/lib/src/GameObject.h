@@ -41,8 +41,11 @@ namespace Viry3D
 		bool IsActiveSelf() const { return m_is_active_self; }
 		void SetActive(bool active);
 		bool IsActiveInTree() const { return m_is_active_in_tree; }
+		void FixedUpdate();
 		void Update();
 		void LateUpdate();
+		//	hit-stop: skip Update/LateUpdate for the next N frames
+		void FreezeFrames(int frames) { m_freeze_frames = frames; }
         
 	private:
 		GameObject(const String& name);
@@ -58,6 +61,7 @@ namespace Viry3D
         Vector<Ref<Component>> m_removed_components;
         Ref<Transform> m_transform;
         int m_layer;
+        int m_freeze_frames = 0;
         bool m_is_active_self;
         bool m_is_active_in_tree;
     };

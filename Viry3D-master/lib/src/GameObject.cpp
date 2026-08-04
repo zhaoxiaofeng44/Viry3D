@@ -157,8 +157,32 @@ namespace Viry3D
         }
 	}
 
+	void GameObject::FixedUpdate()
+	{
+		for (int i = 0; i < m_components.Size(); ++i)
+		{
+			auto& com = m_components[i];
+
+			if (com->IsEnable())
+			{
+				if (!com->m_started)
+				{
+					com->m_started = true;
+					com->Start();
+				}
+
+				com->FixedUpdate();
+			}
+		}
+	}
+
 	void GameObject::Update()
 	{
+		if (m_freeze_frames > 0)
+		{
+			return;
+		}
+
         for (int i = 0; i < m_components.Size(); ++i)
         {
             auto& com = m_components[i];
@@ -179,7 +203,15 @@ namespace Viry3D
         {
             Vector<Ref<Component>> added = m_added_components;
             m_added_components.Clear();
-            
+
+            //	register the whole batch first so a component's Start() can see
+            //	sibling components added in the same frame (e.g. a Rigidbody that
+            //	is added before its Collider)
+            for (int i = 0; i < added.Size(); ++i)
+            {
+                m_components.Add(added[i]);
+            }
+
             for (int i = 0; i < added.Size(); ++i)
             {
                 auto& com = added[i];
@@ -194,8 +226,6 @@ namespace Viry3D
 
                     com->Update();
                 }
-                
-                m_components.Add(com);
             }
             added.Clear();
         } while (m_added_components.Size() > 0);
@@ -210,6 +240,12 @@ namespace Viry3D
     
     void GameObject::LateUpdate()
     {
+        if (m_freeze_frames > 0)
+        {
+            --m_freeze_frames;
+            return;
+        }
+
         for (int i = 0; i < m_components.Size(); ++i)
         {
             auto& com = m_components[i];

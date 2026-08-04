@@ -32,6 +32,8 @@ namespace Viry3D
 		static void Init();
 		static void Done();
         static Ref<GameObject> LoadGameObject(const String& path);
+		//	file read on the thread pool, construction on the main thread
+		static void LoadGameObjectAsync(const String& path, std::function<void(const Ref<GameObject>&)> complete);
 		static Ref<Mesh> LoadMesh(const String& path);
         static Ref<Texture> LoadTexture(const String& path);
 

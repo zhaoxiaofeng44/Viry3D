@@ -195,6 +195,10 @@ file(GLOB VIRY3D_LIB_SRCS
      ${VIRY3D_LIB_SRC_DIR}/audio/*.cpp
      ${VIRY3D_LIB_SRC_DIR}/graphics/*.h
      ${VIRY3D_LIB_SRC_DIR}/graphics/*.cpp
+     ${VIRY3D_LIB_SRC_DIR}/gameplay/*.h
+     ${VIRY3D_LIB_SRC_DIR}/gameplay/*.cpp
+     ${VIRY3D_LIB_SRC_DIR}/ai/*.h
+     ${VIRY3D_LIB_SRC_DIR}/ai/*.cpp
      ${VIRY3D_LIB_SRC_DIR}/io/*.h
      ${VIRY3D_LIB_SRC_DIR}/io/*.cpp
      ${VIRY3D_LIB_SRC_DIR}/math/*.h
@@ -229,6 +233,7 @@ target_include_directories(Viry3D PRIVATE
                            ${VIRY3D_LIB_SRC_DIR}/openal/android
                            ${VIRY3D_LIB_SRC_DIR}/openal/OpenAL32/Include
                            ${VIRY3D_LIB_SRC_DIR}/jsoncpp/include
+						   ${VIRY3D_LIB_SRC_DIR}/bullet/src
 						   ${VIRY3D_LIB_SRC_DIR}/filament/filament/backend/include
 						   ${VIRY3D_LIB_SRC_DIR}/filament/libs/math/include
 						   ${VIRY3D_LIB_SRC_DIR}/filament/libs/utils/include
@@ -542,6 +547,41 @@ if (TRUE)
     source_group(TREE ${VIRY3D_LIB_SRC_DIR}/.. FILES ${VIRY3D_DEP_SRCS_IMGUI})
 
     target_sources(Viry3DDep PRIVATE ${VIRY3D_DEP_SRCS_IMGUI})
+
+endif ()
+
+# bullet
+if (TRUE)
+
+    file(GLOB_RECURSE VIRY3D_DEP_SRCS_BULLET
+         ${VIRY3D_LIB_SRC_DIR}/bullet/src/LinearMath/*.cpp
+         ${VIRY3D_LIB_SRC_DIR}/bullet/src/BulletCollision/*.cpp
+         ${VIRY3D_LIB_SRC_DIR}/bullet/src/BulletDynamics/*.cpp
+         ${VIRY3D_LIB_SRC_DIR}/bullet/src/BulletSoftBody/*.cpp
+         )
+
+    source_group(TREE ${VIRY3D_LIB_SRC_DIR}/.. FILES ${VIRY3D_DEP_SRCS_BULLET})
+
+    target_sources(Viry3DDep PRIVATE ${VIRY3D_DEP_SRCS_BULLET})
+
+    target_include_directories(Viry3DDep PRIVATE
+         ${VIRY3D_LIB_SRC_DIR}/bullet/src
+         ${VIRY3D_LIB_SRC_DIR}/bullet/src/BulletCollision
+         ${VIRY3D_LIB_SRC_DIR}/bullet/src/BulletCollision/BroadphaseCollision
+         ${VIRY3D_LIB_SRC_DIR}/bullet/src/BulletCollision/CollisionDispatch
+         ${VIRY3D_LIB_SRC_DIR}/bullet/src/BulletCollision/CollisionShapes
+         ${VIRY3D_LIB_SRC_DIR}/bullet/src/BulletCollision/Gimpact
+         ${VIRY3D_LIB_SRC_DIR}/bullet/src/BulletCollision/NarrowPhaseCollision
+         ${VIRY3D_LIB_SRC_DIR}/bullet/src/BulletDynamics
+         ${VIRY3D_LIB_SRC_DIR}/bullet/src/BulletDynamics/Character
+         ${VIRY3D_LIB_SRC_DIR}/bullet/src/BulletDynamics/ConstraintSolver
+         ${VIRY3D_LIB_SRC_DIR}/bullet/src/BulletDynamics/Dynamics
+         ${VIRY3D_LIB_SRC_DIR}/bullet/src/BulletDynamics/Featherstone
+         ${VIRY3D_LIB_SRC_DIR}/bullet/src/BulletDynamics/MLCPSolvers
+         ${VIRY3D_LIB_SRC_DIR}/bullet/src/BulletDynamics/Vehicle
+         ${VIRY3D_LIB_SRC_DIR}/bullet/src/BulletSoftBody
+         ${VIRY3D_LIB_SRC_DIR}/bullet/src/LinearMath
+         )
 
 endif ()
 
@@ -979,6 +1019,13 @@ elseif (${Target} MATCHES "Mac")
                           MACOSX_BUNDLE TRUE
                           MACOSX_BUNDLE_INFO_PLIST ${VIRY3D_APP_SRC_DIR}/../project/mac/app/Info.plist.in
                           )
+
+    # the directory-level resource copy only re-runs when the dir timestamp changes,
+    # so refresh assets on every build to pick up new shader/asset files
+    add_custom_command(TARGET Viry3DApp POST_BUILD
+                       COMMAND ${CMAKE_COMMAND} -E copy_directory
+                               ${CMAKE_SOURCE_DIR}/app/bin/Assets
+                               $<TARGET_BUNDLE_DIR:Viry3DApp>/Contents/Resources/Assets)
 
 elseif (${Target} MATCHES "iOS")
 
