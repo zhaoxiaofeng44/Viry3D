@@ -26,12 +26,15 @@
     // Insert code here to initialize your application
     
     const char* name = "Viry3D";
-    NSRect window_rect = NSMakeRect(0, 0, 1280, 720);
+    NSRect content_rect = NSMakeRect(0, 0, 1280, 720);
     
     int style = NSWindowStyleMaskTitled | NSWindowStyleMaskClosable | NSWindowStyleMaskMiniaturizable | NSWindowStyleMaskResizable;
 
-    NSRect frame = [NSWindow frameRectForContentRect:window_rect styleMask:style];
-    NSWindow* window = [[NSWindow alloc] initWithContentRect:frame styleMask:style backing:NSBackingStoreBuffered defer:TRUE];
+    //  initWithContentRect: expects a *content* rect, so pass it directly.
+    //  Passing frameRectForContentRect: here made the content area taller than
+    //  requested by the title bar height, leaving the view and the Metal drawable
+    //  out of step.
+    NSWindow* window = [[NSWindow alloc] initWithContentRect:content_rect styleMask:style backing:NSBackingStoreBuffered defer:TRUE];
     window.title = [NSString stringWithUTF8String:name];
     [window makeKeyAndOrderFront:nil];
     window.delegate = self;

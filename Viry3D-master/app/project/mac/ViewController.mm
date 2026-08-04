@@ -247,7 +247,11 @@ static int MacKeyCodeToViry3D(unsigned short keyCode) {
 }
 
 - (void)loadView {
-    CGSize size = [m_window contentRectForFrameRect:m_window.contentLayoutRect].size;
+    //  contentLayoutRect is already in content coordinates; running it back
+    //  through contentRectForFrameRect: subtracts the title bar a second time
+    //  and yields a view smaller than the window, so the engine renders at one
+    //  size while the drawable is another.
+    CGSize size = m_window.contentLayoutRect.size;
     float scale = m_window.backingScaleFactor;
     int window_width = size.width * scale;
     int window_height = size.height * scale;
@@ -259,7 +263,11 @@ static int MacKeyCodeToViry3D(unsigned short keyCode) {
 #if VR_USE_METAL
     [view setWantsLayer:YES];
     CAMetalLayer* layer = [CAMetalLayer layer];
-    layer.bounds = view.bounds;
+    layer.frame = view.bounds;
+    //  contentsScale must match the backing scale, otherwise AppKit keeps
+    //  resizing drawableSize behind our back and the drawable row stride stops
+    //  matching what the engine renders, which shears the image diagonally.
+    layer.contentsScale = scale;
     layer.drawableSize = CGSizeMake(window_width, window_height);
     layer.opaque = YES;
     [view setLayer:layer];
@@ -305,22 +313,37 @@ static int MacKeyCodeToViry3D(unsigned short keyCode) {
     
 #if VR_USE_METAL
     CAMetalLayer* layer = (CAMetalLayer*) self.view.layer;
+    layer.frame = self.view.bounds;
+    layer.contentsScale = m_window.backingScaleFactor;
     layer.drawableSize = CGSizeMake(m_target_width, m_target_height);
 #endif
 }
 
 - (void)drawFrame {
-    if (m_target_width != m_engine->GetWidth() || m_target_height != m_engine->GetHeight()) {
+    int target_width = m_target_width;
+    int target_height = m_target_height;
+#if VR_USE_METAL
+    //  The Retina backing scale is not reliable at loadView time (the window is
+    //  not on screen yet), and it changes when the window moves between screens.
+    //  CAMetalLayer keeps drawableSize in sync with bounds * contentsScale, so
+    //  trust it over the cached target and resize the engine when they diverge.
+    CAMetalLayer* layer = (CAMetalLayer*) self.view.layer;
+    target_width = (int) layer.drawableSize.width;
+    target_height = (int) layer.drawableSize.height;
+#endif
+
+    if (target_width > 0 && target_height > 0 &&
+        (target_width != m_engine->GetWidth() || target_height != m_engine->GetHeight())) {
         void* window = nullptr;
 #if VR_USE_METAL
         window = (__bridge void*) self.view.layer;
 #else
         window = (__bridge void*) self.view;
 #endif
-        
-        m_engine->OnResize(window, m_target_width, m_target_height);
+
+        m_engine->OnResize(window, target_width, target_height);
     }
-    
+
     m_engine->Execute();
 }
 
