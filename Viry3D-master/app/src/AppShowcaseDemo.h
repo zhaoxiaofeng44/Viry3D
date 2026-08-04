@@ -1,21 +1,28 @@
 /*
 * Viry3D Rendering Showcase Demo
 *
-* Deliberately minimal scene, used as the baseline for diagnosing the framing /
-* distortion problem: one straight-ahead camera with engine-default projection
-* settings and no post processing at all, so anything wrong on screen comes from
-* the plain forward render.
-*   - character model at the origin on a slow turntable
-*   - grid floor drawn as thin lit slabs, so the grid receives shadows
-*   - a ring of primitives (sphere / cube / capsule / cylinder) with varying
-*     metallic / roughness values
-*   - ambient light (Light::SetAmbientColor) plus a key / fill / rim light rig
+* One straight-ahead camera on a studio set, showing every rendering feature the
+* Stellar Blade-style action demo depends on, each toggleable so its
+* contribution can be judged in isolation:
 *
-* Absent on purpose: skybox, background geometry, post-process chain, HDR render
-* target, frustum culling, and any second camera over the 3D view. The on-screen
-* label reports the live projection inputs (target size, aspect, fov, viewport).
+*   Lighting     ambient term, directional key light with a shadow map, point
+*                fill and rim lights, spot light with its own shadow map
+*   Materials    GGX PBR with a split-sum BRDF LUT and env cubemap IBL, a
+*                metallic/roughness prop ring, pre-integrated skin SSS,
+*                Kajiya-Kay anisotropic hair, cartoon outline, rim light,
+*                HDR emissive surfaces
+*   Character    skinned mesh, idle clip, spring-bone secondary motion
+*   Post         HDR half-float chain, ACES tonemapping, bloom, SSAO,
+*                depth of field tracking the character, motion blur, FXAA
+*   Effects      CPU particle system as camera-facing quads in one dynamic mesh
 *
-* Keys: F5 pause the turntable.
+* No skybox and no background geometry: the backdrop is a flat clear color and a
+* grid floor, so the shading is judged without background interference. The
+* on-screen label reports the live projection inputs and effect states.
+*
+* Keys: F1 HDR+tonemap, F2 FXAA, F3 bloom, F4 SSAO, F5 depth of field,
+*       F6 motion blur, F7 outline, F8 anisotropic hair, F9 skin SSS,
+*       F10 pause the turntable.
 */
 
 #pragma once
@@ -25,7 +32,12 @@
 #include "graphics/Texture.h"
 #include "graphics/Material.h"
 #include "graphics/Mesh.h"
+#include "postprocessing/SSAO.h"
+#include "postprocessing/Tonemapping.h"
+#include "postprocessing/FXAA.h"
+#include "postprocessing/MotionBlur.h"
 #include <cmath>
+#include <cstdlib>
 
 namespace Viry3D
 {
@@ -42,6 +54,7 @@ namespace Showcase
         bool m_turntable_paused = false;
 
         Ref<Texture> m_brdf_lut;
+        Ref<Texture> m_sss_lut;
         Ref<Texture> m_env_cubemap;
 
         // emissive markers bob so the bloom pass has something moving to pick up
@@ -55,18 +68,76 @@ namespace Showcase
 
         Label* m_fps_label = nullptr;
         Label* m_state_label = nullptr;
+        Label* m_help_label = nullptr;
+
+        //  Post-processing chain. The camera runs every attached PostProcessing
+        //  component regardless of its Enable() state, so the toggles rebuild the
+        //  chain rather than disabling components in place.
+        struct PostConfig
+        {
+            bool hdr = true;         // HDR render target + ACES tonemapping
+            bool ssao = true;
+            bool bloom = true;
+            bool dof = false;
+            bool motion_blur = false;
+            bool fxaa = true;
+        };
+        PostConfig m_post;
+        Vector<Ref<PostProcessing>> m_post_components;
+        Bloom* m_bloom = nullptr;
+        DepthOfField* m_dof = nullptr;
+        MotionBlur* m_motion_blur = nullptr;
+
+        //  Character shading variants, swapped as whole materials because the
+        //  outline needs a second pass and the hair needs a different shader.
+        struct MaterialSwap
+        {
+            Ref<MeshRenderer> renderer;
+            Ref<Material> on;
+            Ref<Material> off;
+        };
+        Vector<MaterialSwap> m_outline_swaps;
+        Vector<MaterialSwap> m_hair_swaps;
+        Vector<MaterialSwap> m_sss_swaps;
+        bool m_outline_on = true;
+        bool m_hair_on = true;
+        bool m_sss_on = true;
+
+        //  CPU particle system: camera-facing quads rebuilt into one dynamic mesh
+        //  every frame, which is how the fight demos drive hit sparks.
+        static const int PARTICLE_MAX = 256;
+        struct Particle
+        {
+            Vector3 pos;
+            Vector3 vel;
+            Color color;
+            float size = 0;
+            float life = 0;
+            float max_life = 0;
+            float gravity_scale = 1.0f;
+            bool active = false;
+        };
+        Particle m_particles[PARTICLE_MAX];
+        Ref<Material> m_particle_mat;
+        Ref<Mesh> m_particle_mesh;
+        Ref<MeshRenderer> m_particle_renderer;
+        float m_emit_timer = 0;
 
         AppShowcaseDemo()
         {
             this->WarmupShaders();
             this->GenerateBRDFLut();
+            this->GenerateSSSLut();
             this->GenerateEnvCubemap();
             this->InitCamera();
             this->InitLights();
             this->InitFloor();
             this->InitModel();
             this->InitProps();
+            this->InitParticles();
             this->InitUI();
+            // after the scene exists, so the HDR keyword reaches every renderer
+            this->RebuildPostChain();
             this->RefreshStateLabel();
             Log("Showcase: init done");
         }
@@ -119,6 +190,37 @@ namespace Showcase
                 }
             }
             m_brdf_lut = Texture::CreateTexture2DFromMemory(
+                pixels, size, size, TextureFormat::R8G8B8A8,
+                FilterMode::Linear, SamplerAddressMode::ClampToEdge, false);
+        }
+
+        //  Pre-integrated skin diffusion, indexed by (NdotL, curvature). Red
+        //  bleeds furthest, so the terminator picks up the warm shift that makes
+        //  skin read as translucent instead of as painted plastic.
+        void GenerateSSSLut()
+        {
+            const int size = 128;
+            ByteBuffer pixels(size * size * 4);
+            for (int y = 0; y < size; ++y)
+            {
+                float curvature = (y + 0.5f) / size;
+                float scatter = 0.1f + curvature * 3.0f;
+                for (int x = 0; x < size; ++x)
+                {
+                    float NdotL_remapped = (x + 0.5f) / size;
+                    float NdotL = NdotL_remapped * 2.0f - 1.0f;
+                    float diffuse = expf(-NdotL * NdotL / (2.0f * scatter * scatter + 0.001f));
+                    float wrap = Mathf::Max((NdotL + 0.5f) / 1.5f, 0.0f);
+                    float result = Mathf::Min(diffuse * 0.3f + wrap * 0.7f, 1.0f);
+                    float tail = (1.0f - NdotL_remapped) * curvature;
+                    int idx = (y * size + x) * 4;
+                    pixels[idx + 0] = (byte) (Mathf::Min(result, 1.0f) * 255);
+                    pixels[idx + 1] = (byte) (Mathf::Min(result * 0.85f + 0.05f * tail, 1.0f) * 255);
+                    pixels[idx + 2] = (byte) (Mathf::Min(result * 0.70f + 0.10f * tail, 1.0f) * 255);
+                    pixels[idx + 3] = 255;
+                }
+            }
+            m_sss_lut = Texture::CreateTexture2DFromMemory(
                 pixels, size, size, TextureFormat::R8G8B8A8,
                 FilterMode::Linear, SamplerAddressMode::ClampToEdge, false);
         }
@@ -182,23 +284,50 @@ namespace Showcase
                 FilterMode::Nearest, SamplerAddressMode::ClampToEdge, false);
         }
 
-        //  No post chain here, so HDR_ON stays off and the PBR shader applies its
-        //  own ACES curve. These are exactly the variants Light::CullRenderers
-        //  selects for the lights in this scene.
+        //  Every keyword combination the scene can reach: HDR_ON is on while the
+        //  post chain owns tonemapping and off when it does not, and the outline /
+        //  hair / SSS variants each compile their own program.
         void WarmupShaders()
         {
             Vector<std::pair<String, Vector<String>>> combos;
 
-            combos.Add({ "PBR_Fighting", { } });
-            combos.Add({ "PBR_Fighting", { "RECIEVE_SHADOW_ON" } });
-            combos.Add({ "PBR_Fighting", { "LIGHT_ADD_ON" } });
-            combos.Add({ "PBR_Fighting", { "RECIEVE_SHADOW_ON", "LIGHT_ADD_ON" } });
-            combos.Add({ "PBR_Fighting", { "SKIN_ON" } });
-            combos.Add({ "PBR_Fighting", { "SKIN_ON", "RECIEVE_SHADOW_ON" } });
-            combos.Add({ "PBR_Fighting", { "SKIN_ON", "LIGHT_ADD_ON" } });
-            combos.Add({ "PBR_Fighting", { "SKIN_ON", "RECIEVE_SHADOW_ON", "LIGHT_ADD_ON" } });
+            const char* pbr_shaders[] = { "PBR_Fighting", "PBR_Outline", "HairAnisotropic" };
+            for (int s = 0; s < 3; ++s)
+            {
+                for (int hdr = 0; hdr < 2; ++hdr)
+                {
+                    for (int skin = 0; skin < 2; ++skin)
+                    {
+                        for (int shadow = 0; shadow < 2; ++shadow)
+                        {
+                            for (int add = 0; add < 2; ++add)
+                            {
+                                Vector<String> keys;
+                                if (hdr) keys.Add("HDR_ON");
+                                if (skin) keys.Add("SKIN_ON");
+                                if (shadow) keys.Add("RECIEVE_SHADOW_ON");
+                                if (add) keys.Add("LIGHT_ADD_ON");
+                                combos.Add({ pbr_shaders[s], keys });
+
+                                // skin surfaces additionally enable SSS
+                                Vector<String> sss_keys = keys;
+                                sss_keys.Add("SSS_ON");
+                                combos.Add({ pbr_shaders[s], sss_keys });
+                            }
+                        }
+                    }
+                }
+            }
+
             combos.Add({ "ShadowMap", { } });
             combos.Add({ "ShadowMap", { "SKIN_ON" } });
+            combos.Add({ "Particle", { } });
+            combos.Add({ "PostProcessing/Tonemap", { } });
+            combos.Add({ "PostProcessing/FXAA", { } });
+            combos.Add({ "PostProcessing/SSAO", { } });
+            combos.Add({ "PostProcessing/Bloom", { } });
+            combos.Add({ "PostProcessing/DepthOfField", { } });
+            combos.Add({ "PostProcessing/MotionBlur", { } });
             combos.Add({ "Blit", { } });
 
             Shader::Warmup(combos);
@@ -212,17 +341,133 @@ namespace Showcase
             auto camera = camera_go->AddComponent<Camera>();
             Camera::SetMainCamera(camera);
 
-            //  Simplest possible camera: straight-ahead view down +Z, no rotation,
-            //  engine-default field of view and aspect. Everything optional is off
-            //  (no post chain, no frustum culling) so what reaches the screen is
-            //  just the plain forward render.
+            //  Straight-ahead view down +Z with no yaw or pitch, on the engine's
+            //  default field of view and aspect. This framing was verified to
+            //  render correctly, so the effect work below builds on it unchanged.
             camera->GetTransform()->SetPosition(Vector3(0, 1.0f, -6.0f));
             camera->GetTransform()->SetRotation(Quaternion::Identity());
             camera->SetDepth(0);
             camera->SetCullingMask(1 << 0);
             camera->SetClearColor(Color(0.10f, 0.11f, 0.13f, 1));
+            //  Frustum culling relies on per-renderer world AABBs that the grid
+            //  slabs and the skinned model do not report accurately, which pops
+            //  geometry in and out. Off until those bounds are trustworthy.
             camera->EnableFrustumCulling(false);
             m_camera = camera.get();
+        }
+
+        //  Rebuilt on every toggle: Camera::PostProcessing runs each attached
+        //  component unconditionally, so a disabled component would still execute.
+        //  Component add/remove is queued and flushed by the camera GameObject's
+        //  Update before the render, so the swap lands on the same frame.
+        void RebuildPostChain()
+        {
+            auto go = m_camera->GetGameObject();
+
+            for (int i = 0; i < m_post_components.Size(); ++i)
+            {
+                go->RemoveComponent(m_post_components[i]);
+            }
+            m_post_components.Clear();
+            m_bloom = nullptr;
+            m_dof = nullptr;
+            m_motion_blur = nullptr;
+
+            //  HDR keeps the chain in half float so bloom and tonemapping see
+            //  values above 1.0; in LDR the PBR shader tonemaps on its own.
+            m_camera->SetPostProcessingFormat(m_post.hdr
+                ? TextureFormat::R16G16B16A16F
+                : TextureFormat::R8G8B8A8);
+            this->ApplyHDRKeyword();
+
+            // canonical order: SSAO -> Bloom -> DoF -> MotionBlur -> Tonemap -> FXAA
+            if (m_post.ssao)
+            {
+                auto ssao = go->AddComponent<SSAO>();
+                ssao->SetRadius(0.4f);
+                ssao->SetBias(0.02f);
+                ssao->SetIntensity(1.0f);
+                ssao->SetNearClip(m_camera->GetNearClip());
+                ssao->SetFarClip(m_camera->GetFarClip());
+                m_post_components.Add(ssao);
+            }
+            if (m_post.bloom)
+            {
+                auto bloom = go->AddComponent<Bloom>();
+                bloom->SetIntensity(m_post.hdr ? 5.0f : 2.5f);
+                bloom->SetThreshold(m_post.hdr ? 1.1f : 0.75f);
+                bloom->SetSoftKnee(0.5f);
+                bloom->SetDiffusion(4.0f);
+                m_bloom = bloom.get();
+                m_post_components.Add(bloom);
+            }
+            if (m_post.dof)
+            {
+                auto dof = go->AddComponent<DepthOfField>();
+                dof->SetFocusDistance(6.0f);   // tracked to the character each frame
+                dof->SetAperture(2.8f);
+                dof->SetFocalLength(50);
+                m_dof = dof.get();
+                m_post_components.Add(dof);
+            }
+            if (m_post.motion_blur)
+            {
+                auto mb = go->AddComponent<MotionBlur>();
+                mb->SetStrength(0.6f);
+                mb->SetSamples(8);
+                m_motion_blur = mb.get();
+                m_post_components.Add(mb);
+            }
+            if (m_post.hdr)
+            {
+                auto tonemap = go->AddComponent<Tonemapping>();
+                tonemap->SetExposure(1.5f);
+                tonemap->SetSaturation(1.05f);
+                tonemap->SetContrast(1.0f);
+                tonemap->SetVignette(0.12f);
+                tonemap->SetGrain(0.0f);
+                tonemap->SetChromaticAberration(0.0f);
+                m_post_components.Add(tonemap);
+            }
+            if (m_post.fxaa)
+            {
+                m_post_components.Add(go->AddComponent<FXAA>());
+            }
+        }
+
+        //  HDR_ON makes the PBR shaders emit linear values for the post chain to
+        //  tonemap; without it they apply their own ACES curve. Every lit renderer
+        //  has to agree with the chain or half the scene ends up double-tonemapped.
+        //  Renderer only exposes EnableShaderKeyword, so removing a keyword means
+        //  rewriting the whole list.
+        void ApplyHDRKeyword()
+        {
+            const auto& renderers = Renderer::GetRenderers();
+            for (auto i : renderers)
+            {
+                if (i->GetGameObject()->GetLayer() != 0)
+                {
+                    continue;
+                }
+
+                Vector<String> keywords = i->GetShaderKeywords();
+                bool has_hdr = false;
+                Vector<String> without_hdr;
+                for (int k = 0; k < keywords.Size(); ++k)
+                {
+                    if (keywords[k] == "HDR_ON") has_hdr = true;
+                    else without_hdr.Add(keywords[k]);
+                }
+
+                if (m_post.hdr && !has_hdr)
+                {
+                    i->EnableShaderKeyword("HDR_ON");
+                }
+                else if (!m_post.hdr && has_hdr)
+                {
+                    i->SetShaderKeywords(without_hdr);
+                }
+            }
         }
 
         // ─────────────── Lights ───────────────
@@ -261,6 +506,23 @@ namespace Showcase
             rim->SetIntensity(2.6f);
             rim->SetRange(12);
             rim->SetCullingMask(1 << 0);
+
+            //  Spot light with its own shadow map, aimed at the character. Light
+            //  direction is -forward, and a positive pitch tips forward downward,
+            //  so from (0,5,-3) a 60 degree pitch lands the cone on the origin.
+            auto spot = GameObject::Create("SpotLight")->AddComponent<Light>();
+            spot->GetTransform()->SetPosition(Vector3(0, 5.0f, -3.0f));
+            spot->GetTransform()->SetRotation(Quaternion::Euler(60, 0, 0));
+            spot->SetType(LightType::Spot);
+            spot->SetColor(Color(1.0f, 0.98f, 0.94f, 1));
+            spot->SetIntensity(3.5f);
+            spot->SetRange(18);
+            spot->SetSpotAngle(45);
+            spot->EnableShadow(true);
+            spot->SetShadowTextureSize(1024);
+            spot->SetNearClip(1.0f);
+            spot->SetFarClip(18.0f);
+            spot->SetCullingMask(1 << 0);
         }
 
         // ─────────────── Materials ───────────────
@@ -354,7 +616,9 @@ namespace Showcase
             m_model->GetTransform()->SetLocalRotation(Quaternion::Identity());
 
             //  The imported model ships unlit-ish materials; re-point them at the
-            //  PBR shader so the character is lit by the same rig as the props.
+            //  PBR shaders so the character is lit by the same rig as the props,
+            //  and classify each submesh so skin gets SSS, hair gets the
+            //  anisotropic model and the costume gets the cartoon outline.
             auto renderers = m_model->GetComponentsInChildren<MeshRenderer>();
             for (int i = 0; i < renderers.Size(); ++i)
             {
@@ -366,31 +630,101 @@ namespace Showcase
                 const Vector4* old_scale = old_mat->GetVector(MaterialProperty::TEXTURE_SCALE_OFFSET);
 
                 String obj_name = renderers[i]->GetGameObject()->GetName();
+                bool is_skin = obj_name.Contains("skin") || obj_name.Contains("Skin") ||
+                               obj_name.Contains("face") || obj_name.Contains("Face") ||
+                               obj_name.Contains("body") || obj_name.Contains("Body");
+                bool is_hair = obj_name.Contains("hair") || obj_name.Contains("Hair");
                 bool is_metal = obj_name.Contains("metal") || obj_name.Contains("Metal") ||
                                 obj_name.Contains("button") || obj_name.Contains("accessory");
 
-                auto mat = RefMake<Material>(Shader::Find("PBR_Fighting"));
-                mat->SetTexture(MaterialProperty::TEXTURE,
-                    old_tex ? old_tex : Ref<Texture>(Texture::GetSharedWhiteTexture()));
-                mat->SetTexture("u_normal_map",
-                    old_normal ? old_normal : Ref<Texture>(Texture::GetSharedNormalTexture()));
-                mat->SetColor(MaterialProperty::COLOR, Color(1, 1, 1, 1));
-                mat->SetVector(MaterialProperty::TEXTURE_SCALE_OFFSET,
-                    old_scale ? *old_scale : Vector4(1, 1, 0, 0));
-                mat->SetVector("u_pbr_params", is_metal
-                    ? Vector4(0.8f, 0.3f, 1.0f, 0.0f)
-                    : Vector4(0.04f, 0.55f, 1.0f, 0.0f));
-                mat->SetVector("u_env_params", Vector4(0.45f, 1.0f, 0, 0));
-                mat->SetVector("u_rim_params", Vector4(0.5f, 3.0f, 0, 0));
-                mat->SetColor("u_rim_color", Color(0.85f, 0.88f, 0.95f, 1));
-                if (m_brdf_lut) mat->SetTexture("u_brdf_lut", m_brdf_lut);
-                if (m_env_cubemap) mat->SetTexture("u_env_map", m_env_cubemap);
+                auto setup_common = [&](const Ref<Material>& mat) {
+                    mat->SetTexture(MaterialProperty::TEXTURE,
+                        old_tex ? old_tex : Ref<Texture>(Texture::GetSharedWhiteTexture()));
+                    mat->SetTexture("u_normal_map",
+                        old_normal ? old_normal : Ref<Texture>(Texture::GetSharedNormalTexture()));
+                    mat->SetColor(MaterialProperty::COLOR, Color(1, 1, 1, 1));
+                    mat->SetVector(MaterialProperty::TEXTURE_SCALE_OFFSET,
+                        old_scale ? *old_scale : Vector4(1, 1, 0, 0));
+                    mat->SetVector("u_env_params", Vector4(0.45f, 1.0f, 0, 0));
+                    mat->SetVector("u_rim_params", Vector4(0.5f, 3.0f, 0, 0));
+                    mat->SetColor("u_rim_color", Color(0.85f, 0.88f, 0.95f, 1));
+                    if (m_brdf_lut) mat->SetTexture("u_brdf_lut", m_brdf_lut);
+                    if (m_env_cubemap) mat->SetTexture("u_env_map", m_env_cubemap);
+                };
 
-                renderers[i]->SetMaterial(mat);
+                Ref<Material> active_mat;
+
+                if (is_hair)
+                {
+                    // Kajiya-Kay: two shifted specular lobes along the hair tangent
+                    auto hair_mat = RefMake<Material>(Shader::Find("HairAnisotropic"));
+                    setup_common(hair_mat);
+                    hair_mat->SetVector("u_pbr_params", Vector4(0.2f, 0.45f, 1.0f, 0.0f));
+                    hair_mat->SetVector("u_hair_params", Vector4(1.2f, 0.25f, 0.05f, -0.08f));
+                    hair_mat->SetVector("u_hair_params2", Vector4(0.5f, 0.6f, 0, 0));
+                    active_mat = hair_mat;
+
+                    auto plain_mat = RefMake<Material>(Shader::Find("PBR_Fighting"));
+                    setup_common(plain_mat);
+                    plain_mat->SetVector("u_pbr_params", Vector4(0.2f, 0.45f, 1.0f, 0.0f));
+
+                    MaterialSwap swap;
+                    swap.renderer = renderers[i];
+                    swap.on = hair_mat;
+                    swap.off = plain_mat;
+                    m_hair_swaps.Add(swap);
+                }
+                else if (is_skin)
+                {
+                    auto skin_mat = RefMake<Material>(Shader::Find("PBR_Fighting"));
+                    setup_common(skin_mat);
+                    skin_mat->SetVector("u_pbr_params", Vector4(0.02f, 0.5f, 1.0f, 0.0f));
+                    skin_mat->SetTexture("u_sss_lut", m_sss_lut);
+                    skin_mat->SetVector("u_sss_params", Vector4(0.7f, 0.8f, 0.5f, 0.0f));
+                    active_mat = skin_mat;
+
+                    //  SSS lives in a shader keyword rather than a material, so the
+                    //  A/B pair here is the same material with the keyword toggled.
+                    MaterialSwap swap;
+                    swap.renderer = renderers[i];
+                    swap.on = skin_mat;
+                    swap.off = skin_mat;
+                    m_sss_swaps.Add(swap);
+
+                    renderers[i]->EnableShaderKeyword("SSS_ON");
+                }
+                else
+                {
+                    // costume / props on the character: outlined
+                    auto outline_mat = RefMake<Material>(Shader::Find("PBR_Outline"));
+                    setup_common(outline_mat);
+                    outline_mat->SetVector("u_pbr_params", is_metal
+                        ? Vector4(0.8f, 0.3f, 1.0f, 0.0f)
+                        : Vector4(0.04f, 0.55f, 1.0f, 0.0f));
+                    outline_mat->SetVector("u_outline_params", Vector4(0.012f, 0, 0, 0));
+                    outline_mat->SetColor("u_outline_color", Color(0.04f, 0.03f, 0.06f, 1));
+                    active_mat = outline_mat;
+
+                    auto plain_mat = RefMake<Material>(Shader::Find("PBR_Fighting"));
+                    setup_common(plain_mat);
+                    plain_mat->SetVector("u_pbr_params", is_metal
+                        ? Vector4(0.8f, 0.3f, 1.0f, 0.0f)
+                        : Vector4(0.04f, 0.55f, 1.0f, 0.0f));
+
+                    MaterialSwap swap;
+                    swap.renderer = renderers[i];
+                    swap.on = outline_mat;
+                    swap.off = plain_mat;
+                    m_outline_swaps.Add(swap);
+                }
+
+                renderers[i]->SetMaterial(active_mat);
                 renderers[i]->EnableCastShadow(true);
                 renderers[i]->EnableRecieveShadow(true);
             }
 
+            //  Spring bones: secondary motion on hair and skirt, driven by the
+            //  skeleton rather than by the animation clip.
             auto spring = m_model->GetComponent<SpringManager>();
             if (spring) spring->Init();
 
@@ -441,9 +775,9 @@ namespace Showcase
                         pos, Vector3(props[i].scale, props[i].scale, props[i].scale), mat);
             }
 
-            //  Floating markers: emission 1.0 keeps them at the top of the LDR
-            //  range without a bloom pass, and they are the only things moving
-            //  besides the model, which makes a stuck frame obvious.
+            //  Emissive markers: emission 3.0 clears the HDR bloom threshold (1.1),
+            //  so they are the visible proof that bloom is running, and they move
+            //  so a frozen frame is obvious.
             struct MarkerConfig { Color color; float angle_deg; float y; };
             MarkerConfig marker_cfg[3] = {
                 { Color(1.0f, 0.48f, 0.15f, 1),  30.0f, 2.1f },
@@ -454,7 +788,7 @@ namespace Showcase
             {
                 float rad = marker_cfg[i].angle_deg * 3.14159265f / 180.0f;
                 Vector3 pos(cosf(rad) * 3.4f, marker_cfg[i].y, sinf(rad) * 3.4f);
-                auto mat = MakeMaterial(marker_cfg[i].color, 0.0f, 1.0f, 1.0f);
+                auto mat = MakeMaterial(marker_cfg[i].color, 0.0f, 1.0f, 3.0f);
                 auto renderer = AddMesh(String::Format("Marker%d", i),
                                         "Library/unity default resources.Sphere.mesh",
                                         pos, Vector3(0.22f, 0.22f, 0.22f), mat, false);
@@ -465,6 +799,146 @@ namespace Showcase
                 marker.phase = i * 2.1f;
                 m_markers.Add(marker);
             }
+        }
+
+        // ─────────────── Particles ───────────────
+
+        //  One dynamic mesh holding every live particle as a camera-facing quad.
+        //  Color and alpha ride in the normal and tangent attributes because the
+        //  Particle shader reads them from there instead of from a vertex color.
+        void InitParticles()
+        {
+            m_particle_mat = RefMake<Material>(Shader::Find("Particle"));
+            m_particle_mat->SetColor("u_color", Color(1, 1, 1, 1));
+            m_particle_mat->SetTexture(MaterialProperty::TEXTURE, Texture::GetSharedWhiteTexture());
+
+            Vector<Mesh::Vertex> vertices(PARTICLE_MAX * 4);
+            Vector<unsigned int> indices(PARTICLE_MAX * 6);
+            for (int i = 0; i < PARTICLE_MAX; ++i)
+            {
+                indices[i * 6 + 0] = i * 4 + 0;
+                indices[i * 6 + 1] = i * 4 + 1;
+                indices[i * 6 + 2] = i * 4 + 2;
+                indices[i * 6 + 3] = i * 4 + 0;
+                indices[i * 6 + 4] = i * 4 + 2;
+                indices[i * 6 + 5] = i * 4 + 3;
+            }
+            m_particle_mesh = RefMake<Mesh>(std::move(vertices), std::move(indices),
+                                            Vector<Mesh::Submesh>(), false, true);
+
+            auto go = GameObject::Create("ParticleSystem");
+            m_particle_renderer = go->AddComponent<MeshRenderer>();
+            m_particle_renderer->SetMesh(m_particle_mesh);
+            m_particle_renderer->SetMaterial(m_particle_mat);
+        }
+
+        void EmitParticle(const Vector3& pos, const Color& color, float speed,
+                          float size, float gravity_scale)
+        {
+            for (int i = 0; i < PARTICLE_MAX; ++i)
+            {
+                if (m_particles[i].active) continue;
+
+                Particle& p = m_particles[i];
+                p.active = true;
+                p.pos = pos;
+                float rx = (rand() % 200 - 100) / 100.0f;
+                float ry = (rand() % 200 - 100) / 100.0f * 0.5f + 0.5f;
+                float rz = (rand() % 200 - 100) / 100.0f;
+                float len = sqrtf(rx * rx + ry * ry + rz * rz) + 0.001f;
+                p.vel = Vector3(rx / len * speed, ry / len * speed, rz / len * speed);
+                p.color = color;
+                p.size = size * (0.5f + (rand() % 100) / 100.0f);
+                p.life = 0.6f + (rand() % 100) / 100.0f * 0.8f;
+                p.max_life = p.life;
+                p.gravity_scale = gravity_scale;
+                return;
+            }
+        }
+
+        //  A steady trickle of embers rising off the floor, plus a burst at each
+        //  marker, so both the additive blending and the bloom pass have input.
+        void UpdateEmission(float dt)
+        {
+            m_emit_timer += dt;
+            const float interval = 0.08f;
+            while (m_emit_timer >= interval)
+            {
+                m_emit_timer -= interval;
+
+                float angle = (rand() % 360) * 3.14159265f / 180.0f;
+                float radius = 1.5f + (rand() % 250) / 100.0f;
+                Vector3 pos(cosf(angle) * radius, 0.05f, sinf(angle) * radius);
+                this->EmitParticle(pos, Color(1.0f, 0.72f, 0.35f, 0.8f), 0.5f, 0.035f, -0.06f);
+            }
+        }
+
+        void UpdateParticles(float dt)
+        {
+            Vector3 cam_right(1, 0, 0);
+            Vector3 cam_up(0, 1, 0);
+            if (m_camera)
+            {
+                auto rot = m_camera->GetTransform()->GetRotation();
+                cam_right = rot * Vector3(1, 0, 0);
+                cam_up = rot * Vector3(0, 1, 0);
+            }
+
+            Vector<Mesh::Vertex> vertices(PARTICLE_MAX * 4);
+            Vector<unsigned int> indices(PARTICLE_MAX * 6);
+            int live = 0;
+
+            for (int i = 0; i < PARTICLE_MAX; ++i)
+            {
+                if (!m_particles[i].active) continue;
+
+                Particle& p = m_particles[i];
+                p.life -= dt;
+                if (p.life <= 0)
+                {
+                    p.active = false;
+                    continue;
+                }
+
+                p.vel.y += -9.8f * p.gravity_scale * dt;
+                p.pos = p.pos + p.vel * dt;
+                p.vel = p.vel * 0.985f;
+
+                float t = p.life / p.max_life;
+                float alpha = Mathf::Min(t, (1.0f - t) * 5.0f);   // ramp in, fade out
+                float s = p.size * (0.4f + t * 0.6f);
+                Vector3 r = cam_right * s;
+                Vector3 u = cam_up * s;
+
+                int vi = live * 4;
+                int ii = live * 6;
+                vertices[vi + 0].vertex = Vector4(p.pos.x - r.x - u.x, p.pos.y - r.y - u.y, p.pos.z - r.z - u.z, 1);
+                vertices[vi + 1].vertex = Vector4(p.pos.x + r.x - u.x, p.pos.y + r.y - u.y, p.pos.z + r.z - u.z, 1);
+                vertices[vi + 2].vertex = Vector4(p.pos.x + r.x + u.x, p.pos.y + r.y + u.y, p.pos.z + r.z + u.z, 1);
+                vertices[vi + 3].vertex = Vector4(p.pos.x - r.x + u.x, p.pos.y - r.y + u.y, p.pos.z - r.z + u.z, 1);
+                vertices[vi + 0].uv = Vector2(0, 1);
+                vertices[vi + 1].uv = Vector2(1, 1);
+                vertices[vi + 2].uv = Vector2(1, 0);
+                vertices[vi + 3].uv = Vector2(0, 0);
+                for (int v = 0; v < 4; ++v)
+                {
+                    vertices[vi + v].normal = Vector3(p.color.r, p.color.g, p.color.b);
+                    vertices[vi + v].tangent = Vector4(alpha * p.color.a, 0, 0, 0);
+                }
+                indices[ii + 0] = vi + 0;
+                indices[ii + 1] = vi + 1;
+                indices[ii + 2] = vi + 2;
+                indices[ii + 3] = vi + 0;
+                indices[ii + 4] = vi + 2;
+                indices[ii + 5] = vi + 3;
+                ++live;
+            }
+
+            if (!m_particle_mesh) return;
+
+            vertices.Resize(live * 4);
+            indices.Resize(live * 6);
+            m_particle_mesh->Update(std::move(vertices), std::move(indices));
         }
 
         // ─────────────── UI ───────────────
@@ -499,34 +973,112 @@ namespace Showcase
             state->SetTextAlignment(ViewAlignment::Left | ViewAlignment::Top);
             canvas->AddView(state);
             m_state_label = state.get();
+
+            auto help = RefMake<Label>();
+            help->SetAlignment(ViewAlignment::Left | ViewAlignment::Bottom);
+            help->SetPivot(Vector2(0, 1));
+            help->SetOffset(Vector2i(12, -12));
+            help->SetColor(Color(1, 1, 1, 0.55f));
+            help->SetFontSize(13);
+            help->SetTextAlignment(ViewAlignment::Left | ViewAlignment::Bottom);
+            help->SetText("F1 HDR+Tonemap   F2 FXAA   F3 Bloom   F4 SSAO   F5 DoF   F6 MotionBlur"
+                          "   F7 Outline   F8 Hair Aniso   F9 Skin SSS   F10 Turntable");
+            canvas->AddView(help);
+            m_help_label = help.get();
         }
 
-        //  Shows the values that actually drive the projection, so a wrong aspect
-        //  or viewport is visible on screen instead of having to be inferred.
+        //  Reports both the live projection inputs (so a bad aspect or viewport is
+        //  visible directly) and which effects are currently active.
         void RefreshStateLabel()
         {
             if (!m_state_label || !m_camera) return;
 
             const Rect& vp = m_camera->GetViewportRect();
-            Vector3 pos = m_camera->GetTransform()->GetPosition();
             m_state_label->SetText(String::Format(
-                "target %dx%d   aspect %.4f   fov %.1f\n"
-                "viewport (%.2f, %.2f, %.2f, %.2f)\n"
-                "camera pos (%.2f, %.2f, %.2f)   F5 turntable [%s]",
+                "target %dx%d  aspect %.4f  fov %.1f  viewport (%.2f, %.2f, %.2f, %.2f)\n"
+                "POST   hdr+tonemap [%s]  fxaa [%s]  bloom [%s]  ssao [%s]  dof [%s]  motion blur [%s]\n"
+                "SHADE  outline [%s]  hair aniso [%s]  skin sss [%s]   turntable [%s]",
                 m_camera->GetTargetWidth(), m_camera->GetTargetHeight(),
                 m_camera->GetAspect(), m_camera->GetFieldOfView(),
                 vp.x, vp.y, vp.w, vp.h,
-                pos.x, pos.y, pos.z,
+                m_post.hdr ? "ON" : "OFF",
+                m_post.fxaa ? "ON" : "OFF",
+                m_post.bloom ? "ON" : "OFF",
+                m_post.ssao ? "ON" : "OFF",
+                m_post.dof ? "ON" : "OFF",
+                m_post.motion_blur ? "ON" : "OFF",
+                m_outline_on ? "ON" : "OFF",
+                m_hair_on ? "ON" : "OFF",
+                m_sss_on ? "ON" : "OFF",
                 m_turntable_paused ? "PAUSED" : "SPIN"));
         }
 
         // ─────────────── Update ───────────────
 
+        void ApplySwaps(const Vector<MaterialSwap>& swaps, bool on)
+        {
+            for (int i = 0; i < swaps.Size(); ++i)
+            {
+                swaps[i].renderer->SetMaterial(on ? swaps[i].on : swaps[i].off);
+            }
+        }
+
         void HandleToggles()
         {
-            if (Input::GetKeyDown(KeyCode::F5))
+            bool rebuild = false;
+
+            if (Input::GetKeyDown(KeyCode::F1)) { m_post.hdr = !m_post.hdr; rebuild = true; }
+            if (Input::GetKeyDown(KeyCode::F2)) { m_post.fxaa = !m_post.fxaa; rebuild = true; }
+            if (Input::GetKeyDown(KeyCode::F3)) { m_post.bloom = !m_post.bloom; rebuild = true; }
+            if (Input::GetKeyDown(KeyCode::F4)) { m_post.ssao = !m_post.ssao; rebuild = true; }
+            if (Input::GetKeyDown(KeyCode::F5)) { m_post.dof = !m_post.dof; rebuild = true; }
+            if (Input::GetKeyDown(KeyCode::F6)) { m_post.motion_blur = !m_post.motion_blur; rebuild = true; }
+
+            if (Input::GetKeyDown(KeyCode::F7))
+            {
+                m_outline_on = !m_outline_on;
+                this->ApplySwaps(m_outline_swaps, m_outline_on);
+                // material swaps drop the renderer keywords the chain relies on
+                this->ApplyHDRKeyword();
+            }
+            if (Input::GetKeyDown(KeyCode::F8))
+            {
+                m_hair_on = !m_hair_on;
+                this->ApplySwaps(m_hair_swaps, m_hair_on);
+                this->ApplyHDRKeyword();
+            }
+            if (Input::GetKeyDown(KeyCode::F9))
+            {
+                //  SSS is a keyword, not a material, so rewrite the keyword list on
+                //  the skin renderers instead of swapping their material.
+                m_sss_on = !m_sss_on;
+                for (int i = 0; i < m_sss_swaps.Size(); ++i)
+                {
+                    auto& renderer = m_sss_swaps[i].renderer;
+                    if (m_sss_on)
+                    {
+                        renderer->EnableShaderKeyword("SSS_ON");
+                    }
+                    else
+                    {
+                        Vector<String> keywords = renderer->GetShaderKeywords();
+                        Vector<String> without_sss;
+                        for (int k = 0; k < keywords.Size(); ++k)
+                        {
+                            if (keywords[k] != "SSS_ON") without_sss.Add(keywords[k]);
+                        }
+                        renderer->SetShaderKeywords(without_sss);
+                    }
+                }
+            }
+            if (Input::GetKeyDown(KeyCode::F10))
             {
                 m_turntable_paused = !m_turntable_paused;
+            }
+
+            if (rebuild)
+            {
+                this->RebuildPostChain();
             }
         }
 
@@ -552,10 +1104,22 @@ namespace Showcase
                 marker.transform->SetPosition(pos);
             }
 
+            this->UpdateEmission(dt);
+            this->UpdateParticles(dt);
+
+            //  Keep the character in focus rather than a fixed plane, which is what
+            //  makes the depth of field read as a lens rather than as a blur filter.
+            if (m_dof && m_model)
+            {
+                Vector3 focus = m_model->GetTransform()->GetPosition() + Vector3(0, 1.2f, 0);
+                Vector3 cam = m_camera->GetTransform()->GetPosition();
+                m_dof->SetFocusDistance((cam - focus).Magnitude());
+            }
+
             if (m_fps_label)
             {
-                m_fps_label->SetText(String::Format("FPS %d   DrawCall %d",
-                    Time::GetFPS(), Time::GetDrawCall()));
+                m_fps_label->SetText(String::Format("FPS %d   DrawCall %d   Culled %d",
+                    Time::GetFPS(), Time::GetDrawCall(), m_camera->GetCulledRendererCount()));
             }
 
             // refreshed every frame so a resize shows up in the reported values
