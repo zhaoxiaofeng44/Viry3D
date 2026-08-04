@@ -57,8 +57,10 @@ static inline MTLStorageMode getMetalStorageMode(TextureUsage usage) {
 MetalSwapChain::MetalSwapChain(id<MTLDevice> device, CAMetalLayer* nativeWindow)
         : layer(nativeWindow) {
     layer.device = device;
-    CGSize size = layer.drawableSize;
-    surfaceHeight = (NSUInteger)(size.height);
+}
+
+NSUInteger MetalSwapChain::getSurfaceHeight() const {
+    return (NSUInteger) layer.drawableSize.height;
 }
 
 MetalVertexBuffer::MetalVertexBuffer(id<MTLDevice> device, uint8_t bufferCount, uint8_t attributeCount,

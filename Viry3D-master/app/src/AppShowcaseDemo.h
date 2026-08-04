@@ -12,15 +12,19 @@
 *                Kajiya-Kay anisotropic hair, cartoon outline, rim light,
 *                HDR emissive surfaces
 *   Character    skinned mesh, idle clip, spring-bone secondary motion
-*   Post         HDR half-float chain, ACES tonemapping, bloom, SSAO,
+*   Post         HDR half-float chain, ACES tonemapping, bloom,
 *                depth of field tracking the character, motion blur, FXAA
 *   Effects      CPU particle system as camera-facing quads in one dynamic mesh
+*
+* SSAO is implemented and reachable on F4, but it distorts the framing of the
+* whole image on the Metal backend, so it ships disabled; see the note above
+* SSAO::OnRenderImage for what has already been ruled out.
 *
 * No skybox and no background geometry: the backdrop is a flat clear color and a
 * grid floor, so the shading is judged without background interference. The
 * on-screen label reports the live projection inputs and effect states.
 *
-* Keys: F1 HDR+tonemap, F2 FXAA, F3 bloom, F4 SSAO, F5 depth of field,
+* Keys: F1 HDR+tonemap, F2 FXAA, F3 bloom, F4 SSAO (broken), F5 depth of field,
 *       F6 motion blur, F7 outline, F8 anisotropic hair, F9 skin SSS,
 *       F10 pause the turntable.
 */
@@ -73,10 +77,15 @@ namespace Showcase
         //  Post-processing chain. The camera runs every attached PostProcessing
         //  component regardless of its Enable() state, so the toggles rebuild the
         //  chain rather than disabling components in place.
+        //  SSAO is off by default: it distorts the framing on the Metal backend
+        //  even on its own, while every other pass renders correctly. It is the
+        //  only pass that samples the depth attachment and the only one that runs
+        //  at half resolution, so one of those is the cause. F4 still enables it
+        //  for anyone working on that fix.
         struct PostConfig
         {
             bool hdr = true;         // HDR render target + ACES tonemapping
-            bool ssao = true;
+            bool ssao = false;
             bool bloom = true;
             bool dof = false;
             bool motion_blur = false;
@@ -981,7 +990,7 @@ namespace Showcase
             help->SetColor(Color(1, 1, 1, 0.55f));
             help->SetFontSize(13);
             help->SetTextAlignment(ViewAlignment::Left | ViewAlignment::Bottom);
-            help->SetText("F1 HDR+Tonemap   F2 FXAA   F3 Bloom   F4 SSAO   F5 DoF   F6 MotionBlur"
+            help->SetText("F1 HDR+Tonemap   F2 FXAA   F3 Bloom   F4 SSAO (broken)   F5 DoF   F6 MotionBlur"
                           "   F7 Outline   F8 Hair Aniso   F9 Skin SSS   F10 Turntable");
             canvas->AddView(help);
             m_help_label = help.get();

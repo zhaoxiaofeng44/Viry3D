@@ -43,8 +43,13 @@ namespace metal {
 struct MetalSwapChain : public HwSwapChain {
     MetalSwapChain(id<MTLDevice> device, CAMetalLayer* nativeWindow);
 
+    //  Queried per use rather than cached at construction: the layer's
+    //  drawableSize changes when the window is resized or moves to a screen with
+    //  a different backing scale, and a stale height flips the viewport against
+    //  the wrong extent, which shears the image.
+    NSUInteger getSurfaceHeight() const;
+
     CAMetalLayer* layer = nullptr;
-    NSUInteger surfaceHeight = 0;
 };
 
 struct MetalVertexBuffer : public HwVertexBuffer {

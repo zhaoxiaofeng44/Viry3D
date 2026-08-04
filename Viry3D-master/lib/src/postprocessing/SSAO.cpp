@@ -20,6 +20,15 @@ namespace Viry3D
         m_material.reset();
     }
 
+    //  KNOWN BROKEN on the Metal backend: enabling this pass distorts the framing
+    //  of the whole image, on its own and in any combination. Every other post
+    //  pass (tonemap, bloom, FXAA) renders correctly, so the fault is specific to
+    //  this one. Already ruled out by bisection:
+    //    - the half-resolution intermediate targets (still wrong at full res)
+    //    - the HDR half-float chain (still wrong with the chain in LDR)
+    //    - a stale swap chain surface height (fixed separately, did not help)
+    //  What remains untested is this being the only pass that samples the depth
+    //  attachment, whose format carries a stencil component on macOS.
     void SSAO::OnRenderImage(const Ref<RenderTarget>& src, const Ref<RenderTarget>& dst)
     {
         enum Pass
