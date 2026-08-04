@@ -42,7 +42,15 @@ namespace Viry3D
 		//	calls have same time value in same frame
 		static float GetTime();
 		static float GetRealTimeSinceStartup();
-		static float GetDeltaTime() { return m_time_delta; }
+		//	scaled by time scale; returns the fixed delta while inside a fixed step
+		static float GetDeltaTime();
+		//	raw frame delta, ignores time scale and fixed steps
+		static float GetUnscaledDeltaTime() { return m_time_delta; }
+		static void SetTimeScale(float scale) { m_time_scale = scale; }
+		static float GetTimeScale() { return m_time_scale; }
+		static bool InFixedStep() { return m_in_fixed_step; }
+		static void BeginFixedStep(float fixed_delta);
+		static void EndFixedStep();
 		//	local time in ms since 1970
 		static long long GetTimeMS();
 		//	utc time in ms since 1970
@@ -59,6 +67,9 @@ namespace Viry3D
 		static float m_time_delta;
 		static float m_time_record;
 		static float m_time;
+		static float m_time_scale;
+		static float m_fixed_delta;
+		static bool m_in_fixed_step;
 		static int m_frame_count;
 		static int m_frame_record;
 		static int m_fps;

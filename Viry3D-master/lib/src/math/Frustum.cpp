@@ -185,6 +185,35 @@ namespace Viry3D
 		return ContainsPoints(corners, nullptr);
 	}
 
+	ContainsResult Frustum::ContainsAABB(const Vector3& center, const Vector3& extents) const
+	{
+		bool all_in = true;
+
+		for (int i = 0; i < 6; ++i)
+		{
+			const Vector4& plane = m_planes[i];
+			float radius = fabs(plane.x) * extents.x + fabs(plane.y) * extents.y + fabs(plane.z) * extents.z;
+			float dis = DistanceToPlane(center, i);
+
+			if (dis < -radius)
+			{
+				return ContainsResult::Out;
+			}
+
+			if (dis < radius)
+			{
+				all_in = false;
+			}
+		}
+
+		if (!all_in)
+		{
+			return ContainsResult::Cross;
+		}
+
+		return ContainsResult::In;
+	}
+
 	ContainsResult Frustum::ContainsPoints(const Vector<Vector3>& points, const Matrix4x4* matrix) const
 	{
 		Vector<Vector3> ps(points.Size());

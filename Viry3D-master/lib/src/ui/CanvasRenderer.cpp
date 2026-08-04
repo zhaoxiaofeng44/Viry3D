@@ -154,6 +154,11 @@ namespace Viry3D
 
 	void CanvasRenderer::RemoveView(const Ref<View>& view)
 	{
+		if (!view)
+		{
+			return;
+		}
+
 		m_views.Remove(view);
 		view->OnRemoveFromCanvas(this);
 		this->MarkCanvasDirty();

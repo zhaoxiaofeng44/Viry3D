@@ -172,6 +172,15 @@ namespace Viry3D
 
         m_renderer_uniforms.model_matrix = this->GetTransform()->GetLocalToWorldMatrix();
         m_renderer_uniforms.bounds_matrix = Matrix4x4::TRS(bounds_position, Quaternion::Identity(), bounds_size);
+
+        const Matrix4x4& model_matrix = m_renderer_uniforms.model_matrix;
+        Vector3 local_extents = bounds_size * 0.5f;
+        m_world_bounds_center = model_matrix.MultiplyPoint3x4(bounds_position);
+        m_world_bounds_extents = Vector3(
+            fabs(model_matrix.m00) * local_extents.x + fabs(model_matrix.m01) * local_extents.y + fabs(model_matrix.m02) * local_extents.z,
+            fabs(model_matrix.m10) * local_extents.x + fabs(model_matrix.m11) * local_extents.y + fabs(model_matrix.m12) * local_extents.z,
+            fabs(model_matrix.m20) * local_extents.x + fabs(model_matrix.m21) * local_extents.y + fabs(model_matrix.m22) * local_extents.z);
+
         m_renderer_uniforms.bounds_color = (selected_obj == this->GetGameObject() || selected_obj == this->GetTransform()->GetRoot()->GetGameObject()) ? Color(1, 0, 0, 1) : Color(0, 1, 0, 1);
         m_renderer_uniforms.lightmap_scale_offset = m_lightmap_scale_offset;
         m_renderer_uniforms.lightmap_index = Vector4((float) m_lightmap_index);

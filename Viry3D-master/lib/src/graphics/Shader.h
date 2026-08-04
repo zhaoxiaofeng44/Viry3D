@@ -22,6 +22,7 @@
 #include "container/List.h"
 #include "container/Map.h"
 #include "private/backend/DriverApi.h"
+#include <utility>
 
 namespace Viry3D
 {
@@ -113,6 +114,8 @@ namespace Viry3D
         static void Done();
         static String MakeKey(const String& name, const Vector<String>& keywords);
 		static Ref<Shader> Find(const String& name, const Vector<String>& keywords = Vector<String>());
+		//	precompile shader+keyword combos to avoid first-use hitches
+		static void Warmup(const Vector<std::pair<String, Vector<String>>>& combos);
         static Ref<Shader> Create(const Vector<Pass>& passes, const Vector<String>& keywords = Vector<String>());
 
         virtual ~Shader();

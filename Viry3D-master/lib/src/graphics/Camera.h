@@ -21,6 +21,7 @@
 #include "CameraClearFlags.h"
 #include "Color.h"
 #include "Material.h"
+#include "Texture.h"
 #include "math/Rect.h"
 #include "math/Matrix4x4.h"
 #include "container/List.h"
@@ -74,6 +75,9 @@ namespace Viry3D
 		const Ref<Texture>& GetRenderTargetColor() const { return m_render_target_color; }
 		const Ref<Texture>& GetRenderTargetDepth() const { return m_render_target_depth; }
 		void SetRenderTarget(const Ref<Texture>& color, const Ref<Texture>& depth);
+		//	color format of the internal post-processing chain; set R16G16B16A16F for HDR
+		void SetPostProcessingFormat(TextureFormat format) { m_post_processing_format = format; }
+		TextureFormat GetPostProcessingFormat() const { return m_post_processing_format; }
 		int GetTargetWidth() const;
 		int GetTargetHeight() const;
         Vector3 ScreenToViewportPoint(const Vector3& position);
@@ -81,6 +85,9 @@ namespace Viry3D
         Vector3 ScreenToWorldPoint(const Vector3& position);
         Vector3 WorldToScreenPoint(const Vector3& position);
         Ray ScreenPointToRay(const Vector3& position);
+		bool IsFrustumCullingEnable() const { return m_frustum_culling_enable; }
+		void EnableFrustumCulling(bool enable) { m_frustum_culling_enable = enable; }
+		int GetCulledRendererCount() const { return m_culled_renderer_count; }
 
 	protected:
 		virtual void OnTransformDirty();
@@ -122,8 +129,11 @@ namespace Viry3D
 		bool m_projection_matrix_external;
 		Ref<Texture> m_render_target_color;
 		Ref<Texture> m_render_target_depth;
+		TextureFormat m_post_processing_format = TextureFormat::R8G8B8A8;
 		Ref<RenderTarget> m_post_processing_target;
 		ViewUniforms m_view_uniforms;
+		bool m_frustum_culling_enable = true;
+		int m_culled_renderer_count = 0;
 		filament::backend::UniformBufferHandle m_view_uniform_buffer;
 		filament::backend::RenderTargetHandle m_render_target;
     };

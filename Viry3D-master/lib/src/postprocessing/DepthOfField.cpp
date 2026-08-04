@@ -49,7 +49,7 @@ namespace Viry3D
 
 		const float FILM_HEIGHT = 0.024f;
 
-		TextureFormat color_format = TextureFormat::R8G8B8A8;
+		TextureFormat color_format = src->key.color_format;
 		TextureFormat coc_format = TextureFormat::R8;
 
 		// material setup

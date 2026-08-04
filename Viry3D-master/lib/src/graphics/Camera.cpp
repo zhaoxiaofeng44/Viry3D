@@ -25,6 +25,7 @@
 #include "Material.h"
 #include "SkinnedMeshRenderer.h"
 #include "Light.h"
+#include "math/Frustum.h"
 #include "time/Time.h"
 #include "postprocessing/PostProcessing.h"
 
@@ -105,11 +106,27 @@ namespace Viry3D
 
     void Camera::CullRenderers(const List<Renderer*>& renderers, List<Renderer*>& result)
     {
+        m_culled_renderer_count = 0;
+
+        Frustum frustum(this->GetProjectionMatrix() * this->GetViewMatrix());
+
         for (auto i : renderers)
         {
             int layer = i->GetGameObject()->GetLayer();
             if (i->GetGameObject()->IsActiveInTree() && i->IsEnable() && ((1 << layer) & m_culling_mask) != 0)
             {
+                if (m_frustum_culling_enable)
+                {
+                    const Vector3& extents = i->GetWorldBoundsExtents();
+                    // A degenerate AABB means the renderer has no usable bounds, so keep it.
+                    bool has_bounds = extents.x > 0 || extents.y > 0 || extents.z > 0;
+                    if (has_bounds && frustum.ContainsAABB(i->GetWorldBoundsCenter(), extents) == ContainsResult::Out)
+                    {
+                        ++m_culled_renderer_count;
+                        continue;
+                    }
+                }
+
                 result.AddLast(i);
             }
         }
@@ -295,7 +312,7 @@ namespace Viry3D
 				m_post_processing_target = RenderTarget::GetTemporaryRenderTarget(
 					target_width,
 					target_height,
-					TextureFormat::R8G8B8A8,
+					m_post_processing_format,
 					Texture::SelectDepthFormat(),
 					FilterMode::Linear,
 					SamplerAddressMode::ClampToEdge,
@@ -539,7 +556,7 @@ namespace Viry3D
 			post_processing_target_1 = RenderTarget::GetTemporaryRenderTarget(
 				target_width,
 				target_height,
-				TextureFormat::R8G8B8A8,
+				m_post_processing_format,
 				TextureFormat::None,
 				FilterMode::Linear,
 				SamplerAddressMode::ClampToEdge,
@@ -550,7 +567,7 @@ namespace Viry3D
 			post_processing_target_2 = RenderTarget::GetTemporaryRenderTarget(
 				target_width,
 				target_height,
-				TextureFormat::R8G8B8A8,
+				m_post_processing_format,
 				TextureFormat::None,
 				FilterMode::Linear,
 				SamplerAddressMode::ClampToEdge,

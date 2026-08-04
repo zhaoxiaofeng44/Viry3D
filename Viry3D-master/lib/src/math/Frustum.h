@@ -37,10 +37,10 @@ namespace Viry3D
 		//
 		// 摘要:
 		//     ///
-		//     构建一个FrustumBounds, 投影类型为perspective.
+		//     锟斤拷锟斤拷一锟斤拷FrustumBounds, 投影锟斤拷锟斤拷为perspective.
 		//     ///
 		//
-		// 参数:
+		// 锟斤拷锟斤拷:
 		//   mat:
 		//     wvp matrix, check pos in model space.
 		//     vp matrix, check pos in world space.
@@ -50,13 +50,16 @@ namespace Viry3D
 		//
 		// 摘要:
 		//     ///
-		//     构建一个FrustumBounds, 投影类型为orthographic, in view space.
+		//     锟斤拷锟斤拷一锟斤拷FrustumBounds, 投影锟斤拷锟斤拷为orthographic, in view space.
 		//     ///
 		Frustum(float left, float right, float bottom, float top, float near, float far);
 
 		ContainsResult ContainsPoint(const Vector3& point) const;
 		ContainsResult ContainsSphere(const Vector3& center, float radius) const;
 		ContainsResult ContainsBounds(const Vector3& min, const Vector3& max) const;
+
+		// Allocation-free AABB test, safe for per-renderer use every frame.
+		ContainsResult ContainsAABB(const Vector3& center, const Vector3& extents) const;
 		ContainsResult ContainsPoints(const Vector<Vector3>& points, const Matrix4x4* matrix) const;
 		float DistanceToPlane(const Vector3& point, int plane_index) const;
 

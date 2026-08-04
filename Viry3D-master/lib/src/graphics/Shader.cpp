@@ -169,6 +169,14 @@ namespace Viry3D
 		return shader;
 	}
 
+	void Shader::Warmup(const Vector<std::pair<String, Vector<String>>>& combos)
+	{
+		for (int i = 0; i < combos.Size(); ++i)
+		{
+			Find(combos[i].first, combos[i].second);
+		}
+	}
+
     Ref<Shader> Shader::Create(const Vector<Pass>& passes, const Vector<String>& keywords)
     {
         Ref<Shader> shader;

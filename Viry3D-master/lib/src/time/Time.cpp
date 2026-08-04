@@ -33,6 +33,9 @@ namespace Viry3D
 	int Time::m_frame_count = -1;
 	int Time::m_frame_record;
 	float Time::m_time = 0;
+	float Time::m_time_scale = 1.0f;
+	float Time::m_fixed_delta = 0;
+	bool Time::m_in_fixed_step = false;
 	int Time::m_fps;
 	int Time::m_draw_call = 0;
 
@@ -100,6 +103,27 @@ namespace Viry3D
 	float Time::GetTime()
 	{
 		return m_time;
+	}
+
+	float Time::GetDeltaTime()
+	{
+		if (m_in_fixed_step)
+		{
+			return m_fixed_delta;
+		}
+
+		return m_time_delta * m_time_scale;
+	}
+
+	void Time::BeginFixedStep(float fixed_delta)
+	{
+		m_in_fixed_step = true;
+		m_fixed_delta = fixed_delta;
+	}
+
+	void Time::EndFixedStep()
+	{
+		m_in_fixed_step = false;
 	}
 
 	float Time::GetRealTimeSinceStartup()

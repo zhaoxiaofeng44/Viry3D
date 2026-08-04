@@ -57,6 +57,11 @@ namespace Viry3D
         virtual Vector<filament::backend::RenderPrimitiveHandle> GetPrimitives();
         virtual Bounds GetLocalBounds() const { return Bounds(); }
 
+        // World-space AABB, refreshed in Prepare() so both the camera and the
+        // shadow passes can cull against the same values.
+        const Vector3& GetWorldBoundsCenter() const { return m_world_bounds_center; }
+        const Vector3& GetWorldBoundsExtents() const { return m_world_bounds_extents; }
+
 	protected:
 		virtual void Prepare();
 		virtual void OnResize(int width, int height) { }
@@ -74,6 +79,8 @@ namespace Viry3D
         int m_lightmap_index;
         Vector<String> m_shader_keywords;
         Vector<String> m_shader_keys;
+        Vector3 m_world_bounds_center;
+        Vector3 m_world_bounds_extents;
         RendererUniforms m_renderer_uniforms;
 		filament::backend::UniformBufferHandle m_transform_uniform_buffer;
     };
