@@ -815,27 +815,41 @@ namespace Viry3D
 
         void UpdateCamera()
         {
-            if (Input::GetMouseButton(0))
+            // when the pointer is over an ImGui window (dragging a slider,
+            // clicking a tab), let the UI have the mouse instead of orbiting
+            bool ui_captures = false;
+            if (ImGui::GetCurrentContext())
             {
-                Vector3 pos = Input::GetMousePosition();
-                if (m_dragging)
-                {
-                    m_camera_rot.y -= (pos.x - m_last_mouse_pos.x) * 0.3f;
-                    m_camera_rot.x = Mathf::Clamp(
-                        m_camera_rot.x + (pos.y - m_last_mouse_pos.y) * 0.3f, -80.0f, 80.0f);
-                }
-                m_last_mouse_pos = pos;
-                m_dragging = true;
+                ui_captures = ImGui::GetIO().WantCaptureMouse;
             }
-            else
+            if (ui_captures)
             {
                 m_dragging = false;
             }
-
-            float wheel = Input::GetMouseScrollWheel();
-            if (wheel != 0.0f)
+            else
             {
-                m_camera_distance = Mathf::Clamp(m_camera_distance - wheel * 0.3f, 0.3f, 10.0f);
+                if (Input::GetMouseButton(0))
+                {
+                    Vector3 pos = Input::GetMousePosition();
+                    if (m_dragging)
+                    {
+                        m_camera_rot.y -= (pos.x - m_last_mouse_pos.x) * 0.3f;
+                        m_camera_rot.x = Mathf::Clamp(
+                            m_camera_rot.x + (pos.y - m_last_mouse_pos.y) * 0.3f, -80.0f, 80.0f);
+                    }
+                    m_last_mouse_pos = pos;
+                    m_dragging = true;
+                }
+                else
+                {
+                    m_dragging = false;
+                }
+
+                float wheel = Input::GetMouseScrollWheel();
+                if (wheel != 0.0f)
+                {
+                    m_camera_distance = Mathf::Clamp(m_camera_distance - wheel * 0.3f, 0.3f, 10.0f);
+                }
             }
 
             Quaternion rotation = Quaternion::Euler(m_camera_rot);
