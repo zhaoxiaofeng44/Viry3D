@@ -225,6 +225,20 @@ def copy_texture(asset_rel, out_dir, texture_cache, alias=None):
     return tex_rel
 
 
+def flat_normal_texture(out_dir, texture_cache):
+    """A 4x4 tangent-space flat normal (128,128,255) PNG + .tex sidecar."""
+    if "_flat_normal_" in texture_cache:
+        return texture_cache["_flat_normal_"]
+    from PIL import Image
+    img = Image.new("RGB", (4, 4), (128, 128, 255))
+    img.save(os.path.join(out_dir, "flat_normal.png"))
+    vf.write_texture_info(os.path.join(out_dir, "flat_normal.png.tex"),
+                          "flat_normal", 4, 4, "%s/flat_normal.png" % ASSET_DIR)
+    rel = "%s/flat_normal.png.tex" % ASSET_DIR
+    texture_cache["_flat_normal_"] = rel
+    return rel
+
+
 def skin_params_for(mat_name):
     lowered = (mat_name or "").lower()
     for key, params in SKIN_PARAMS:
@@ -256,6 +270,14 @@ def build_material(mat_guid, materials, out_dir, material_cache, texture_cache):
         lut_rel = copy_texture(SKIN_LUT_SRC, out_dir, texture_cache, alias="skin_lut")
         if lut_rel:
             properties.append(("u_lut_texture", vf.PROP_TEXTURE, lut_rel))
+        # normal map for surface detail (Unity _NormalTex); fall back to a
+        # flat normal so the shader always has a valid tangent-space source
+        nrm_info = um["textures"].get("_NormalTex") or {}
+        nrm_rel = copy_texture(nrm_info.get("asset", ""), out_dir, texture_cache)
+        if not nrm_rel:
+            nrm_rel = flat_normal_texture(out_dir, texture_cache)
+        if nrm_rel:
+            properties.append(("u_normal_map", vf.PROP_TEXTURE, nrm_rel))
 
     safe_name = re.sub(r"[^A-Za-z0-9_.-]", "_", um["name"] or "material")
     vf.write_material(os.path.join(out_dir, safe_name + ".mat"),

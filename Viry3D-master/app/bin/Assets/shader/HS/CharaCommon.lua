@@ -28,10 +28,12 @@ VK_UNIFORM_BINDING(3) uniform PerMaterialVertex
 layout(location = 0) in vec4 i_vertex;
 layout(location = 2) in vec2 i_uv;
 layout(location = 4) in vec3 i_normal;
+layout(location = 5) in vec4 i_tangent;
 VK_LAYOUT_LOCATION(0) out vec3 v_pos;
 VK_LAYOUT_LOCATION(1) out vec2 v_uv;
 VK_LAYOUT_LOCATION(2) out vec3 v_normal;
 VK_LAYOUT_LOCATION(3) out vec3 v_camera_pos;
+VK_LAYOUT_LOCATION(4) out vec4 v_tangent;
 
 #if (SKIN_ON == 1)
 	VK_UNIFORM_BINDING(2) uniform PerRendererBones
@@ -71,6 +73,7 @@ void main()
 	v_pos = world_pos.xyz;
 	v_uv = i_uv * u_texture_scale_offset.xy + u_texture_scale_offset.zw;
 	v_normal = (vec4(i_normal, 0.0) * model_matrix).xyz;
+	v_tangent = vec4((vec4(i_tangent.xyz, 0.0) * model_matrix).xyz, i_tangent.w);
 	v_camera_pos = u_camera_pos.xyz;
 
 	vk_convert();
@@ -87,6 +90,7 @@ local skin_fs = [[
 precision highp float;
 VK_SAMPLER_BINDING(0) uniform sampler2D u_texture;
 VK_SAMPLER_BINDING(1) uniform sampler2D u_lut_texture;
+VK_SAMPLER_BINDING(2) uniform sampler2D u_normal_map;
 VK_UNIFORM_BINDING(4) uniform PerMaterialFragment
 {
 	vec4 u_color;
@@ -105,11 +109,19 @@ VK_LAYOUT_LOCATION(0) in vec3 v_pos;
 VK_LAYOUT_LOCATION(1) in vec2 v_uv;
 VK_LAYOUT_LOCATION(2) in vec3 v_normal;
 VK_LAYOUT_LOCATION(3) in vec3 v_camera_pos;
+VK_LAYOUT_LOCATION(4) in vec4 v_tangent;
 layout(location = 0) out vec4 o_color;
 
 void main()
 {
-	vec3 normal = normalize(v_normal);
+	// tangent-space normal map -> world normal
+	vec3 geo_n = normalize(v_normal);
+	vec3 geo_t = normalize(v_tangent.xyz);
+	geo_t = normalize(geo_t - geo_n * dot(geo_n, geo_t));   // orthogonalize
+	vec3 geo_b = cross(geo_n, geo_t) * v_tangent.w;
+	vec3 n_ts = texture(u_normal_map, v_uv).xyz * 2.0 - 1.0;
+	vec3 normal = normalize(geo_t * n_ts.x + geo_b * n_ts.y + geo_n * n_ts.z);
+
 	vec3 light_dir = normalize(u_light_pos.xyz - v_pos * u_light_pos.w);
 	vec3 view_dir = normalize(v_camera_pos - v_pos);
 
@@ -129,7 +141,12 @@ void main()
 	float nh = clamp(dot(normal, half_dir), 0.0, 1.0);
 	vec3 specular = u_light_color.rgb * pow(nh, shininess) * spec_scale;
 
-	vec3 color = diffuse + specular + albedo.rgb * u_ambient_color.rgb;
+	// hemispherical ambient (environment fill): warm dark below, sky color above
+	vec3 sky = u_ambient_color.rgb;
+	vec3 ground = u_ambient_color.rgb * vec3(0.5, 0.45, 0.45);
+	vec3 ambient = mix(ground, sky, normal.y * 0.5 + 0.5);
+
+	vec3 color = diffuse + specular + albedo.rgb * ambient;
 
 #if (LIGHT_ADD_ON == 1)
 	o_color = vec4(0.0);
@@ -248,6 +265,7 @@ local skin_samplers = {
 		samplers = {
 			{ name = "u_texture", binding = 0 },
 			{ name = "u_lut_texture", binding = 1 },
+			{ name = "u_normal_map", binding = 2 },
 		},
 	},
 }
