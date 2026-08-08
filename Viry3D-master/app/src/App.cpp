@@ -23,17 +23,21 @@
 #include "AppMultiFightDemo.h"
 #include "AppStellarDemo.h"
 #include "AppShowcaseDemo.h"
+#include "AppAvatarDemo.h"
 
-//  2 = AppShowcaseDemo (rendering showcase: fixed camera + effect toggles, default)
+//  3 = AppAvatarDemo (character shape editor: data-driven bone customization, default)
+//  2 = AppShowcaseDemo (rendering showcase: fixed camera + effect toggles)
 //  1 = AppStellarDemo (Stellar Blade-style action demo)
 //  0 = AppMultiFightDemo (regression reference)
-#define ACTIVE_DEMO 2
+#define ACTIVE_DEMO 3
 
 namespace Viry3D
 {
     App::App()
     {
-#if ACTIVE_DEMO == 2
+#if ACTIVE_DEMO == 3
+        m_implement = RefMake<AppAvatarDemo>();
+#elif ACTIVE_DEMO == 2
         m_implement = RefMake<Showcase::AppShowcaseDemo>();
 #elif ACTIVE_DEMO == 1
         m_implement = RefMake<AppStellarDemo>();
@@ -44,7 +48,9 @@ namespace Viry3D
 
     void App::Update()
     {
-#if ACTIVE_DEMO == 2
+#if ACTIVE_DEMO == 3
+        RefCast<AppAvatarDemo>(m_implement)->Update();
+#elif ACTIVE_DEMO == 2
         RefCast<Showcase::AppShowcaseDemo>(m_implement)->Update();
 #elif ACTIVE_DEMO == 1
         RefCast<AppStellarDemo>(m_implement)->Update();

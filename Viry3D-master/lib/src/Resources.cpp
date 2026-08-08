@@ -691,6 +691,11 @@ namespace Viry3D
         return obj;
     }
 
+    Ref<AnimationClip> Resources::LoadAnimationClip(const String& path)
+    {
+        return ReadAnimationClip(path);
+    }
+
     Ref<GameObject> Resources::LoadGameObject(const String& path)
     {
 		Ref<GameObject> obj;

@@ -24,6 +24,7 @@
 #include "graphics/Camera.h"
 #include "Engine.h"
 #include "Input.h"
+#include "io/File.h"
 #include "imgui/imgui.h"
 
 namespace Viry3D
@@ -56,8 +57,12 @@ namespace Viry3D
         io.KeyMap[ImGuiKey_Z] = (int) KeyCode::Z;
         io.IniFilename = nullptr;
         
-        //String font_path = Engine::Instance()->GetDataPath() + "/font/PingFangSC.ttf";
-        //io.Fonts->AddFontFromFileTTF(font_path.CString(), 20, nullptr, io.Fonts->GetGlyphRangesChineseFull());
+        // CJK-capable UI font so the Chinese category names render
+        String font_path = Engine::Instance()->GetDataPath() + "/font/PingFangSC.ttf";
+        if (File::Exist(font_path))
+        {
+            io.Fonts->AddFontFromFileTTF(font_path.CString(), 16, nullptr, io.Fonts->GetGlyphRangesChineseSimplifiedCommon());
+        }
     }
 
     ImGuiRenderer::~ImGuiRenderer()

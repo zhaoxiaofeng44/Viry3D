@@ -1,0 +1,507 @@
+{
+ "instances": [
+  {
+   "prefab": "4af73e45642ed4d458da9b4dc23684b5",
+   "prefab_guid": "4af73e45642ed4d458da9b4dc23684b5",
+   "parent_fileID": 1815020241,
+   "parent": "<none>",
+   "parent_path": "",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "inner_overrides": {
+    "4285290621790186561": {
+     "name": "",
+     "mods": {
+      "m_LocalPosition.x": 0.0,
+      "m_LocalPosition.y": 0.0,
+      "m_LocalPosition.z": 0.0,
+      "m_LocalRotation.w": 1.0,
+      "m_LocalRotation.x": 0.0,
+      "m_LocalRotation.y": 0.0,
+      "m_LocalRotation.z": 0.0
+     }
+    }
+   },
+   "material_overrides": {}
+  },
+  {
+   "prefab": "hair_b",
+   "prefab_guid": "abc00000000003095027442768925163",
+   "parent_fileID": 1030972171,
+   "parent": "head:head",
+   "parent_path": "head",
+   "pos": [
+    0.0,
+    0.32381654,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "inner_overrides": {},
+   "material_overrides": {
+    "0": {
+     "guid": "075424c62d7a0a342ada569bf911cb54",
+     "asset": "Shader/MatHairBack.mat"
+    }
+   }
+  },
+  {
+   "prefab": "T",
+   "prefab_guid": "abc00000000011921423240872600484",
+   "parent_fileID": 0,
+   "parent": "<none>",
+   "parent_path": "",
+   "pos": [
+    -3.2,
+    -1.0,
+    0.20000005
+   ],
+   "rot": [
+    0.0,
+    0.7071053,
+    0.0,
+    -0.7071083
+   ],
+   "scale": [
+    22.249985,
+    10.0,
+    10.0
+   ],
+   "inner_overrides": {},
+   "material_overrides": {}
+  },
+  {
+   "prefab": "head",
+   "prefab_guid": "abc00000000002044398553576744582",
+   "parent_fileID": 1502253471,
+   "parent": "body:cf_J_Head_s",
+   "parent_path": "body/Root_F/cf_J_Root/cf_N_height/cf_J_Hips/cf_J_Spine01/cf_J_Spine02/cf_J_Spine03/cf_J_Neck/cf_J_Head/cf_J_Head_s",
+   "pos": [
+    0.0,
+    -0.0029349998,
+    0.00023
+   ],
+   "rot": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.01,
+    0.010000001,
+    0.010000001
+   ],
+   "inner_overrides": {
+    "1030972025": {
+     "name": "p_cf_head_01",
+     "mods": {
+      "m_LocalPosition.x": 0.0,
+      "m_LocalPosition.y": 0.267,
+      "m_LocalPosition.z": 0.0,
+      "m_LocalRotation.w": 0.0,
+      "m_LocalRotation.x": 0.0,
+      "m_LocalRotation.y": 1.0,
+      "m_LocalRotation.z": 0.0
+     }
+    }
+   },
+   "material_overrides": {
+    "0": {
+     "guid": "d3c30d18b3a22f9459da901e3259eda5",
+     "asset": "Shader/MatEyeWhite.mat"
+    },
+    "1": {
+     "guid": "5fd950db5447f464d8eb9324c91d5dc4",
+     "asset": "Shader/MatTeeth.mat"
+    },
+    "2": {
+     "guid": "ee0714af2d974494f915971b8479ec15",
+     "asset": "Shader/MatFace.mat"
+    },
+    "3": {
+     "guid": "6b018c5893ff73f4f8a021a850422c52",
+     "asset": "Shader/MatEyelash.mat"
+    },
+    "4": {
+     "guid": "369f4fd4d545b184c9bec846f0263e24",
+     "asset": "Shader/MatEyebow.mat"
+    },
+    "5": {
+     "guid": "6e8b6378fc8789e479b4646b5de04dca",
+     "asset": "Shader/MatTongue.mat"
+    },
+    "6": {
+     "guid": "773f445d8b7f9df45891fa5499331bb4",
+     "asset": "Shader/MatEyeBall.mat"
+    },
+    "7": {
+     "guid": "23f7c9845995e284895c7d2377fe02db",
+     "asset": "Shader/MatEyeOut.mat"
+    },
+    "8": {
+     "guid": "773f445d8b7f9df45891fa5499331bb4",
+     "asset": "Shader/MatEyeBall.mat"
+    },
+    "9": {
+     "guid": "23f7c9845995e284895c7d2377fe02db",
+     "asset": "Shader/MatEyeOut.mat"
+    },
+    "10": {
+     "guid": "fcfcc102ebe208f4caf9f7be5dc35aca",
+     "asset": "Shader/MatEyeBag.mat"
+    },
+    "11": {
+     "guid": "cb44b2b9ceeca984587b605c3dfb9118",
+     "asset": "Shader/MatTest.mat"
+    }
+   }
+  },
+  {
+   "prefab": "shoe",
+   "prefab_guid": "abc00000000016695744051120668321",
+   "parent_fileID": 1208810381,
+   "parent": "Player",
+   "parent_path": "",
+   "pos": [
+    -0.32592708,
+    -0.945,
+    0.06412083
+   ],
+   "rot": [
+    0.0,
+    -0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "inner_overrides": {
+    "1030972178": {
+     "name": "Root_F",
+     "mods": {
+      "m_LocalScale.x": 100.0,
+      "m_LocalScale.y": 100.0,
+      "m_LocalScale.z": 100.0,
+      "m_LocalPosition.z": 0.0
+     }
+    }
+   },
+   "material_overrides": {
+    "0": {
+     "guid": "3ce94d67bf57deb4a92bcd296ff33c81",
+     "asset": "Shader/MatShoe.mat"
+    }
+   }
+  },
+  {
+   "prefab": "body",
+   "prefab_guid": "abc00000000006056768636436005012",
+   "parent_fileID": 1208810381,
+   "parent": "Player",
+   "parent_path": "",
+   "pos": [
+    -0.32592708,
+    -0.945,
+    0.06412083
+   ],
+   "rot": [
+    0.0,
+    -0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "inner_overrides": {},
+   "material_overrides": {
+    "0": {
+     "guid": "ce8598c81c3098f4ca9e057c3189b915",
+     "asset": "Shader/MatBody.mat"
+    }
+   }
+  },
+  {
+   "prefab": "hair_f_1",
+   "prefab_guid": "abc00000000000101556699900966687",
+   "parent_fileID": 1030972171,
+   "parent": "head:head",
+   "parent_path": "head",
+   "pos": [
+    0.0,
+    0.3150001,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "inner_overrides": {},
+   "material_overrides": {
+    "0": {
+     "guid": "33199aa539cff864da128b93efcc454b",
+     "asset": "Shader/MatHairFront.mat"
+    }
+   }
+  },
+  {
+   "prefab": "4af73e45642ed4d458da9b4dc23684b5",
+   "prefab_guid": "4af73e45642ed4d458da9b4dc23684b5",
+   "parent_fileID": 1815020241,
+   "parent": "<none>",
+   "parent_path": "",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "inner_overrides": {
+    "4285290621790186561": {
+     "name": "",
+     "mods": {
+      "m_LocalPosition.x": 0.0,
+      "m_LocalPosition.y": 0.0,
+      "m_LocalPosition.z": 0.0,
+      "m_LocalRotation.w": 1.0,
+      "m_LocalRotation.x": 0.0,
+      "m_LocalRotation.y": 0.0,
+      "m_LocalRotation.z": 0.0
+     }
+    }
+   },
+   "material_overrides": {}
+  },
+  {
+   "prefab": "bot",
+   "prefab_guid": "b0ddaa9a9b3f26d4c88ed457a44d5a9a",
+   "parent_fileID": 1208810381,
+   "parent": "Player",
+   "parent_path": "",
+   "pos": [
+    -0.32592708,
+    -0.945,
+    0.06412083
+   ],
+   "rot": [
+    0.0,
+    -0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "inner_overrides": {},
+   "material_overrides": {}
+  },
+  {
+   "prefab": "top",
+   "prefab_guid": "36f6d665a29cd894e842fd04922c4a3a",
+   "parent_fileID": 1208810381,
+   "parent": "Player",
+   "parent_path": "",
+   "pos": [
+    -0.32592708,
+    -0.945,
+    0.06412083
+   ],
+   "rot": [
+    0.0,
+    -0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "inner_overrides": {},
+   "material_overrides": {}
+  },
+  {
+   "prefab": "4af73e45642ed4d458da9b4dc23684b5",
+   "prefab_guid": "4af73e45642ed4d458da9b4dc23684b5",
+   "parent_fileID": 1815020241,
+   "parent": "<none>",
+   "parent_path": "",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "inner_overrides": {
+    "4285290621790186561": {
+     "name": "",
+     "mods": {
+      "m_LocalPosition.x": 0.0,
+      "m_LocalPosition.y": 0.0,
+      "m_LocalPosition.z": 0.0,
+      "m_LocalRotation.w": 1.0,
+      "m_LocalRotation.x": 0.0,
+      "m_LocalRotation.y": 0.0,
+      "m_LocalRotation.z": 0.0
+     }
+    }
+   },
+   "material_overrides": {}
+  }
+ ],
+ "scene_objects": [
+  {
+   "name": "MainLight",
+   "pos": [
+    1.0,
+    4.5,
+    1.199999
+   ],
+   "rot": [
+    -0.170089,
+    0.85121,
+    -0.371375,
+    0.329531
+   ],
+   "scale": [
+    2.5,
+    2.5,
+    2.5
+   ]
+  },
+  {
+   "name": "Spot",
+   "pos": [
+    -0.7,
+    1.799999,
+    -1.2
+   ],
+   "rot": [
+    -0.22858608,
+    0.5998652,
+    -0.72496724,
+    0.24966508
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Point1",
+   "pos": [
+    0.8,
+    0.2,
+    -0.456
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Point2",
+   "pos": [
+    2.173,
+    -0.012,
+    -1.643
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Player",
+   "pos": [
+    1.542,
+    0.0,
+    -1.739
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ ]
+}

@@ -191,6 +191,8 @@ file(GLOB VIRY3D_LIB_SRCS
      ${VIRY3D_LIB_SRC_DIR}/2d/*.cpp
      ${VIRY3D_LIB_SRC_DIR}/animation/*.h
      ${VIRY3D_LIB_SRC_DIR}/animation/*.cpp
+     ${VIRY3D_LIB_SRC_DIR}/avatar/*.h
+     ${VIRY3D_LIB_SRC_DIR}/avatar/*.cpp
      ${VIRY3D_LIB_SRC_DIR}/audio/*.h
      ${VIRY3D_LIB_SRC_DIR}/audio/*.cpp
      ${VIRY3D_LIB_SRC_DIR}/graphics/*.h

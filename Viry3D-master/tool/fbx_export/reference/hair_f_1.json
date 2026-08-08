@@ -1,0 +1,605 @@
+{
+ "name": "hair_f_1",
+ "prefab": "Assets/Prefabs/Human/hair_f_1.prefab",
+ "guid": "abc00000000000101556699900966687",
+ "root": {
+  "name": "hair_f_1",
+  "pos": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "fileID": 1030973306,
+  "children": [
+   {
+    "name": "hair_f",
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "fileID": 1030973308,
+    "children": []
+   },
+   {
+    "name": "p_cf_hair_00_front",
+    "pos": [
+     -0.0,
+     -0.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     -0.707107,
+     -0.707107,
+     -0.0
+    ],
+    "scale": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "fileID": 1030973311,
+    "children": [
+     {
+      "name": "cf_N_J_hairfront_00",
+      "pos": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "rot": [
+       -0.0,
+       -0.0,
+       -0.0,
+       1.0
+      ],
+      "scale": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "fileID": 1030973313,
+      "children": [
+       {
+        "name": "cf_J_hairF_top",
+        "pos": [
+         0.0,
+         -0.000433,
+         0.001333
+        ],
+        "rot": [
+         0.707107,
+         0.0,
+         -0.0,
+         0.707107
+        ],
+        "scale": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "fileID": 1030973315,
+        "children": [
+         {
+          "name": "cf_J_hairFL_s",
+          "pos": [
+           -0.000349,
+           -0.00042,
+           -0.001282
+          ],
+          "rot": [
+           -0.790335,
+           -0.053057,
+           -0.069145,
+           0.606445
+          ],
+          "scale": [
+           1.0,
+           1.0,
+           1.0
+          ],
+          "fileID": 1030973317,
+          "children": [
+           {
+            "name": "cf_J_hairFL_00",
+            "pos": [
+             0.000306,
+             -0.001659,
+             -0.000511
+            ],
+            "rot": [
+             0.696364,
+             0.118604,
+             0.03178,
+             0.707107
+            ],
+            "scale": [
+             1.0,
+             1.0,
+             1.0
+            ],
+            "fileID": 1030973319,
+            "children": [
+             {
+              "name": "cf_J_hairFL_01",
+              "pos": [
+               -0.0,
+               -0.000309,
+               0.0
+              ],
+              "rot": [
+               -0.0,
+               -0.0,
+               0.0,
+               1.0
+              ],
+              "scale": [
+               1.0,
+               1.0,
+               1.0
+              ],
+              "fileID": 1030973321,
+              "children": []
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "name": "cf_J_hairFR_s",
+          "pos": [
+           0.000105,
+           -0.000352,
+           -0.001308
+          ],
+          "rot": [
+           -0.793353,
+           -0.0,
+           0.0,
+           0.608761
+          ],
+          "scale": [
+           1.0,
+           1.0,
+           1.0
+          ],
+          "fileID": 1030973323,
+          "children": [
+           {
+            "name": "cf_J_hairFR_00",
+            "pos": [
+             0.0,
+             -0.001764,
+             -0.000582
+            ],
+            "rot": [
+             0.707107,
+             0.0,
+             -0.0,
+             0.707107
+            ],
+            "scale": [
+             1.0,
+             1.0,
+             1.0
+            ],
+            "fileID": 1030973325,
+            "children": [
+             {
+              "name": "cf_J_hairFR_01",
+              "pos": [
+               0.0,
+               -0.000297,
+               -0.0
+              ],
+              "rot": [
+               0.0,
+               0.0,
+               -0.0,
+               1.0
+              ],
+              "scale": [
+               1.0,
+               1.0,
+               1.0
+              ],
+              "fileID": 1030973327,
+              "children": []
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "name": "cf_J_hairFSL_s",
+          "pos": [
+           -0.000768,
+           -0.000751,
+           -0.00061
+          ],
+          "rot": [
+           -0.444997,
+           0.606109,
+           -0.549525,
+           0.364187
+          ],
+          "scale": [
+           1.0,
+           1.0,
+           1.0
+          ],
+          "fileID": 1030973329,
+          "children": [
+           {
+            "name": "cf_J_hairFSL_00",
+            "pos": [
+             0.000417,
+             -0.000751,
+             3.9e-05
+            ],
+            "rot": [
+             -0.239491,
+             -0.09841,
+             0.657997,
+             0.707107
+            ],
+            "scale": [
+             1.0,
+             1.0,
+             1.0
+            ],
+            "fileID": 1030973331,
+            "children": [
+             {
+              "name": "cf_J_hairFSL_01",
+              "pos": [
+               0.0,
+               -0.000426,
+               -0.0
+              ],
+              "rot": [
+               -0.069756,
+               -0.0,
+               0.0,
+               0.997564
+              ],
+              "scale": [
+               1.0,
+               1.0,
+               1.0
+              ],
+              "fileID": 1030973333,
+              "children": [
+               {
+                "name": "cf_J_hairFSL_02",
+                "pos": [
+                 0.0,
+                 -0.000403,
+                 0.0
+                ],
+                "rot": [
+                 -0.069757,
+                 0.0,
+                 0.0,
+                 0.997564
+                ],
+                "scale": [
+                 1.0,
+                 1.0,
+                 1.0
+                ],
+                "fileID": 1030973335,
+                "children": []
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "name": "cf_J_hairFSR_s",
+          "pos": [
+           0.000756,
+           -0.00082,
+           -0.000609
+          ],
+          "rot": [
+           -0.444997,
+           -0.606109,
+           0.549525,
+           0.364187
+          ],
+          "scale": [
+           1.0,
+           1.0,
+           1.0
+          ],
+          "fileID": 1030973337,
+          "children": [
+           {
+            "name": "cf_J_hairFSR_00",
+            "pos": [
+             -0.000349,
+             -0.000683,
+             2.5e-05
+            ],
+            "rot": [
+             -0.239491,
+             0.09841,
+             -0.657997,
+             0.707107
+            ],
+            "scale": [
+             1.0,
+             1.0,
+             1.0
+            ],
+            "fileID": 1030973339,
+            "children": [
+             {
+              "name": "cf_J_hairFSR_01",
+              "pos": [
+               -0.0,
+               -0.000426,
+               0.0
+              ],
+              "rot": [
+               -0.069757,
+               0.0,
+               0.0,
+               0.997564
+              ],
+              "scale": [
+               1.0,
+               1.0,
+               1.0
+              ],
+              "fileID": 1030973341,
+              "children": [
+               {
+                "name": "cf_J_hairFSR_02",
+                "pos": [
+                 -0.0,
+                 -0.000403,
+                 0.0
+                ],
+                "rot": [
+                 -0.069756,
+                 -0.0,
+                 -0.0,
+                 0.997564
+                ],
+                "scale": [
+                 1.0,
+                 1.0,
+                 1.0
+                ],
+                "fileID": 1030973343,
+                "children": []
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "renderers": [
+  {
+   "node_path": "hair_f_1/hair_f",
+   "node_name": "hair_f",
+   "mesh_fileID": 4300000,
+   "mesh_guid": "abc00000000015389404619627804003",
+   "mesh_asset": "Cosmetic/hair_f.fbx",
+   "bones": [
+    {
+     "fileID": 1030973311,
+     "name": "p_cf_hair_00_front",
+     "path": "hair_f_1/p_cf_hair_00_front"
+    },
+    {
+     "fileID": 1030973313,
+     "name": "cf_N_J_hairfront_00",
+     "path": "hair_f_1/p_cf_hair_00_front/cf_N_J_hairfront_00"
+    },
+    {
+     "fileID": 1030973315,
+     "name": "cf_J_hairF_top",
+     "path": "hair_f_1/p_cf_hair_00_front/cf_N_J_hairfront_00/cf_J_hairF_top"
+    },
+    {
+     "fileID": 1030973317,
+     "name": "cf_J_hairFL_s",
+     "path": "hair_f_1/p_cf_hair_00_front/cf_N_J_hairfront_00/cf_J_hairF_top/cf_J_hairFL_s"
+    },
+    {
+     "fileID": 1030973319,
+     "name": "cf_J_hairFL_00",
+     "path": "hair_f_1/p_cf_hair_00_front/cf_N_J_hairfront_00/cf_J_hairF_top/cf_J_hairFL_s/cf_J_hairFL_00"
+    },
+    {
+     "fileID": 1030973321,
+     "name": "cf_J_hairFL_01",
+     "path": "hair_f_1/p_cf_hair_00_front/cf_N_J_hairfront_00/cf_J_hairF_top/cf_J_hairFL_s/cf_J_hairFL_00/cf_J_hairFL_01"
+    },
+    {
+     "fileID": 1030973323,
+     "name": "cf_J_hairFR_s",
+     "path": "hair_f_1/p_cf_hair_00_front/cf_N_J_hairfront_00/cf_J_hairF_top/cf_J_hairFR_s"
+    },
+    {
+     "fileID": 1030973325,
+     "name": "cf_J_hairFR_00",
+     "path": "hair_f_1/p_cf_hair_00_front/cf_N_J_hairfront_00/cf_J_hairF_top/cf_J_hairFR_s/cf_J_hairFR_00"
+    },
+    {
+     "fileID": 1030973327,
+     "name": "cf_J_hairFR_01",
+     "path": "hair_f_1/p_cf_hair_00_front/cf_N_J_hairfront_00/cf_J_hairF_top/cf_J_hairFR_s/cf_J_hairFR_00/cf_J_hairFR_01"
+    },
+    {
+     "fileID": 1030973329,
+     "name": "cf_J_hairFSL_s",
+     "path": "hair_f_1/p_cf_hair_00_front/cf_N_J_hairfront_00/cf_J_hairF_top/cf_J_hairFSL_s"
+    },
+    {
+     "fileID": 1030973331,
+     "name": "cf_J_hairFSL_00",
+     "path": "hair_f_1/p_cf_hair_00_front/cf_N_J_hairfront_00/cf_J_hairF_top/cf_J_hairFSL_s/cf_J_hairFSL_00"
+    },
+    {
+     "fileID": 1030973333,
+     "name": "cf_J_hairFSL_01",
+     "path": "hair_f_1/p_cf_hair_00_front/cf_N_J_hairfront_00/cf_J_hairF_top/cf_J_hairFSL_s/cf_J_hairFSL_00/cf_J_hairFSL_01"
+    },
+    {
+     "fileID": 1030973335,
+     "name": "cf_J_hairFSL_02",
+     "path": "hair_f_1/p_cf_hair_00_front/cf_N_J_hairfront_00/cf_J_hairF_top/cf_J_hairFSL_s/cf_J_hairFSL_00/cf_J_hairFSL_01/cf_J_hairFSL_02"
+    },
+    {
+     "fileID": 1030973337,
+     "name": "cf_J_hairFSR_s",
+     "path": "hair_f_1/p_cf_hair_00_front/cf_N_J_hairfront_00/cf_J_hairF_top/cf_J_hairFSR_s"
+    },
+    {
+     "fileID": 1030973339,
+     "name": "cf_J_hairFSR_00",
+     "path": "hair_f_1/p_cf_hair_00_front/cf_N_J_hairfront_00/cf_J_hairF_top/cf_J_hairFSR_s/cf_J_hairFSR_00"
+    },
+    {
+     "fileID": 1030973341,
+     "name": "cf_J_hairFSR_01",
+     "path": "hair_f_1/p_cf_hair_00_front/cf_N_J_hairfront_00/cf_J_hairF_top/cf_J_hairFSR_s/cf_J_hairFSR_00/cf_J_hairFSR_01"
+    },
+    {
+     "fileID": 1030973343,
+     "name": "cf_J_hairFSR_02",
+     "path": "hair_f_1/p_cf_hair_00_front/cf_N_J_hairfront_00/cf_J_hairF_top/cf_J_hairFSR_s/cf_J_hairFSR_00/cf_J_hairFSR_01/cf_J_hairFSR_02"
+    },
+    {
+     "fileID": 1030973311,
+     "name": "p_cf_hair_00_front",
+     "path": "hair_f_1/p_cf_hair_00_front"
+    },
+    {
+     "fileID": 1030973313,
+     "name": "cf_N_J_hairfront_00",
+     "path": "hair_f_1/p_cf_hair_00_front/cf_N_J_hairfront_00"
+    },
+    {
+     "fileID": 1030973315,
+     "name": "cf_J_hairF_top",
+     "path": "hair_f_1/p_cf_hair_00_front/cf_N_J_hairfront_00/cf_J_hairF_top"
+    },
+    {
+     "fileID": 1030973317,
+     "name": "cf_J_hairFL_s",
+     "path": "hair_f_1/p_cf_hair_00_front/cf_N_J_hairfront_00/cf_J_hairF_top/cf_J_hairFL_s"
+    },
+    {
+     "fileID": 1030973319,
+     "name": "cf_J_hairFL_00",
+     "path": "hair_f_1/p_cf_hair_00_front/cf_N_J_hairfront_00/cf_J_hairF_top/cf_J_hairFL_s/cf_J_hairFL_00"
+    },
+    {
+     "fileID": 1030973321,
+     "name": "cf_J_hairFL_01",
+     "path": "hair_f_1/p_cf_hair_00_front/cf_N_J_hairfront_00/cf_J_hairF_top/cf_J_hairFL_s/cf_J_hairFL_00/cf_J_hairFL_01"
+    },
+    {
+     "fileID": 1030973323,
+     "name": "cf_J_hairFR_s",
+     "path": "hair_f_1/p_cf_hair_00_front/cf_N_J_hairfront_00/cf_J_hairF_top/cf_J_hairFR_s"
+    },
+    {
+     "fileID": 1030973325,
+     "name": "cf_J_hairFR_00",
+     "path": "hair_f_1/p_cf_hair_00_front/cf_N_J_hairfront_00/cf_J_hairF_top/cf_J_hairFR_s/cf_J_hairFR_00"
+    },
+    {
+     "fileID": 1030973327,
+     "name": "cf_J_hairFR_01",
+     "path": "hair_f_1/p_cf_hair_00_front/cf_N_J_hairfront_00/cf_J_hairF_top/cf_J_hairFR_s/cf_J_hairFR_00/cf_J_hairFR_01"
+    },
+    {
+     "fileID": 1030973329,
+     "name": "cf_J_hairFSL_s",
+     "path": "hair_f_1/p_cf_hair_00_front/cf_N_J_hairfront_00/cf_J_hairF_top/cf_J_hairFSL_s"
+    },
+    {
+     "fileID": 1030973331,
+     "name": "cf_J_hairFSL_00",
+     "path": "hair_f_1/p_cf_hair_00_front/cf_N_J_hairfront_00/cf_J_hairF_top/cf_J_hairFSL_s/cf_J_hairFSL_00"
+    },
+    {
+     "fileID": 1030973333,
+     "name": "cf_J_hairFSL_01",
+     "path": "hair_f_1/p_cf_hair_00_front/cf_N_J_hairfront_00/cf_J_hairF_top/cf_J_hairFSL_s/cf_J_hairFSL_00/cf_J_hairFSL_01"
+    },
+    {
+     "fileID": 1030973335,
+     "name": "cf_J_hairFSL_02",
+     "path": "hair_f_1/p_cf_hair_00_front/cf_N_J_hairfront_00/cf_J_hairF_top/cf_J_hairFSL_s/cf_J_hairFSL_00/cf_J_hairFSL_01/cf_J_hairFSL_02"
+    },
+    {
+     "fileID": 1030973337,
+     "name": "cf_J_hairFSR_s",
+     "path": "hair_f_1/p_cf_hair_00_front/cf_N_J_hairfront_00/cf_J_hairF_top/cf_J_hairFSR_s"
+    },
+    {
+     "fileID": 1030973339,
+     "name": "cf_J_hairFSR_00",
+     "path": "hair_f_1/p_cf_hair_00_front/cf_N_J_hairfront_00/cf_J_hairF_top/cf_J_hairFSR_s/cf_J_hairFSR_00"
+    },
+    {
+     "fileID": 1030973341,
+     "name": "cf_J_hairFSR_01",
+     "path": "hair_f_1/p_cf_hair_00_front/cf_N_J_hairfront_00/cf_J_hairF_top/cf_J_hairFSR_s/cf_J_hairFSR_00/cf_J_hairFSR_01"
+    },
+    {
+     "fileID": 1030973343,
+     "name": "cf_J_hairFSR_02",
+     "path": "hair_f_1/p_cf_hair_00_front/cf_N_J_hairfront_00/cf_J_hairF_top/cf_J_hairFSR_s/cf_J_hairFSR_00/cf_J_hairFSR_01/cf_J_hairFSR_02"
+    }
+   ],
+   "materials": [
+    {
+     "guid": "abc00000000004702761903730904029",
+     "asset": "Exporttesthair(MaterialInstanceDynamic_0_28995).mat"
+    }
+   ]
+  }
+ ]
+}

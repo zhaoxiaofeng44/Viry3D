@@ -1,0 +1,3679 @@
+{
+ "abc00000000004702761903730904029": {
+  "name": "Exporttesthair(MaterialInstanceDynamic_0_28995)",
+  "shader_guid": "933532a4fcc9baf4fa0491de14d08ed7",
+  "shader_name": "URP/Lit",
+  "keywords": "",
+  "textures": {
+   "_BumpMap": {
+    "guid": "abc00000000001278747643984849478",
+    "asset": "Cosmetic/Textures/cf_t_hairfront_03_01-DXT5.png"
+   }
+  },
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 0.0,
+   "_Cutoff": 0.333,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_UVSec": 0.0,
+   "_WorkflowMode": 0.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_Color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ]
+  }
+ },
+ "abc00000000007299543842527202311": {
+  "name": "cloth01_Inst(MaterialInstanceDynamic_0_28993)",
+  "shader_guid": "933532a4fcc9baf4fa0491de14d08ed7",
+  "shader_name": "URP/Lit",
+  "keywords": "",
+  "textures": {},
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 2.0,
+   "_Cutoff": 0.333,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_UVSec": 0.0,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_Color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ]
+  }
+ },
+ "abc00000000016797578552123199866": {
+  "name": "Exporttesthair_back(MaterialInstanceDynamic_0_28994)",
+  "shader_guid": "933532a4fcc9baf4fa0491de14d08ed7",
+  "shader_name": "URP/Lit",
+  "keywords": "",
+  "textures": {
+   "_BumpMap": {
+    "guid": "abc00000000014635220308653142419",
+    "asset": "Cosmetic/Textures/cf_t_hairback_00_01-DXT5.png"
+   }
+  },
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 0.0,
+   "_Cutoff": 0.333,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_UVSec": 0.0,
+   "_WorkflowMode": 0.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_Color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ]
+  }
+ },
+ "abc00000000012535688413104759576": {
+  "name": "ExportM_Skin_Bust3_body(MaterialInstanceDynamic_0_28996)",
+  "shader_guid": "933532a4fcc9baf4fa0491de14d08ed7",
+  "shader_name": "URP/Lit",
+  "keywords": "",
+  "textures": {
+   "_BaseMap": {
+    "guid": "abc00000000000752951557220034859",
+    "asset": "Cosmetic/Textures/body_d.png"
+   },
+   "_MainTex": {
+    "guid": "abc00000000000752951557220034859",
+    "asset": "Cosmetic/Textures/body_d.png"
+   },
+   "_SpecGlossMap": {
+    "guid": "abc00000000013538824303742220135",
+    "asset": "Cosmetic/Textures/cf_s_body_00_00_00-RGB24.png"
+   }
+  },
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 2.0,
+   "_Cutoff": 0.333,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_Mode": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_Smoothness": 0.26,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_UVSec": 0.0,
+   "_WorkflowMode": 0.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_Color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.6132076,
+    0.28026932,
+    0.1533019,
+    1.0
+   ],
+   "_SpecColor": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ]
+  }
+ },
+ "abc00000000011648023925754598822": {
+  "name": "cloth01_Inst(MaterialInstanceDynamic_0_28992)",
+  "shader_guid": "933532a4fcc9baf4fa0491de14d08ed7",
+  "shader_name": "URP/Lit",
+  "keywords": "",
+  "textures": {},
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 2.0,
+   "_Cutoff": 0.333,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_UVSec": 0.0,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_Color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ]
+  }
+ },
+ "79459efec17a4d00a321bdcc27bbc385": {
+  "name": "LiberationSans SDF - Outline",
+  "shader_guid": "fe393ace9b354375a9cb14cdbbc28be4",
+  "shader_name": "TMP_SDF-Mobile",
+  "keywords": "OUTLINE_ON",
+  "textures": {
+   "_MainTex": {
+    "guid": "8f586378b4e144a9851e7b34d9b748ee",
+    "asset": "TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset"
+   }
+  },
+  "floats": {
+   "_Ambient": 0.5,
+   "_Bevel": 0.5,
+   "_BevelClamp": 0.0,
+   "_BevelOffset": 0.0,
+   "_BevelRoundness": 0.0,
+   "_BevelWidth": 0.0,
+   "_BumpFace": 0.0,
+   "_BumpOutline": 0.0,
+   "_ColorMask": 15.0,
+   "_Diffuse": 0.5,
+   "_FaceDilate": 0.1,
+   "_FaceUVSpeedX": 0.0,
+   "_FaceUVSpeedY": 0.0,
+   "_GlowInner": 0.05,
+   "_GlowOffset": 0.0,
+   "_GlowOuter": 0.05,
+   "_GlowPower": 0.75,
+   "_GradientScale": 10.0,
+   "_LightAngle": 3.1416,
+   "_MaskSoftnessX": 0.0,
+   "_MaskSoftnessY": 0.0,
+   "_OutlineSoftness": 0.0,
+   "_OutlineUVSpeedX": 0.0,
+   "_OutlineUVSpeedY": 0.0,
+   "_OutlineWidth": 0.1,
+   "_PerspectiveFilter": 0.875,
+   "_Reflectivity": 10.0,
+   "_ScaleRatioA": 0.9,
+   "_ScaleRatioB": 0.73125,
+   "_ScaleRatioC": 0.64125,
+   "_ScaleX": 1.0,
+   "_ScaleY": 1.0,
+   "_ShaderFlags": 0.0,
+   "_Sharpness": 0.0,
+   "_SpecularPower": 2.0,
+   "_Stencil": 0.0,
+   "_StencilComp": 8.0,
+   "_StencilOp": 0.0,
+   "_StencilReadMask": 255.0,
+   "_StencilWriteMask": 255.0,
+   "_TextureHeight": 1024.0,
+   "_TextureWidth": 1024.0,
+   "_UnderlayDilate": 0.0,
+   "_UnderlayOffsetX": 0.0,
+   "_UnderlayOffsetY": 0.0,
+   "_UnderlaySoftness": 0.0,
+   "_VertexOffsetX": 0.0,
+   "_VertexOffsetY": 0.0,
+   "_WeightBold": 0.75,
+   "_WeightNormal": 0.0
+  },
+  "colors": {
+   "_ClipRect": [
+    -32767.0,
+    -32767.0,
+    32767.0,
+    32767.0
+   ],
+   "_EnvMatrixRotation": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "_FaceColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_GlowColor": [
+    0.0,
+    1.0,
+    0.0,
+    0.5
+   ],
+   "_MaskCoord": [
+    0.0,
+    0.0,
+    32767.0,
+    32767.0
+   ],
+   "_OutlineColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_ReflectFaceColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_ReflectOutlineColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecularColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_UnderlayColor": [
+    0.0,
+    0.0,
+    0.0,
+    0.5
+   ]
+  }
+ },
+ "e73a58f6e2794ae7b1b7e50b7fb811b0": {
+  "name": "LiberationSans SDF - Drop Shadow",
+  "shader_guid": "fe393ace9b354375a9cb14cdbbc28be4",
+  "shader_name": "TMP_SDF-Mobile",
+  "keywords": "OUTLINE_ON UNDERLAY_ON",
+  "textures": {
+   "_MainTex": {
+    "guid": "8f586378b4e144a9851e7b34d9b748ee",
+    "asset": "TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset"
+   }
+  },
+  "floats": {
+   "_Ambient": 0.5,
+   "_Bevel": 0.5,
+   "_BevelClamp": 0.0,
+   "_BevelOffset": 0.0,
+   "_BevelRoundness": 0.0,
+   "_BevelWidth": 0.0,
+   "_BumpFace": 0.0,
+   "_BumpOutline": 0.0,
+   "_ColorMask": 15.0,
+   "_Diffuse": 0.5,
+   "_DiffusePower": 1.0,
+   "_FaceDilate": 0.1,
+   "_FaceUVSpeedX": 0.0,
+   "_FaceUVSpeedY": 0.0,
+   "_GlowInner": 0.05,
+   "_GlowOffset": 0.0,
+   "_GlowOuter": 0.05,
+   "_GlowPower": 0.75,
+   "_GradientScale": 10.0,
+   "_LightAngle": 3.1416,
+   "_MaskSoftnessX": 0.0,
+   "_MaskSoftnessY": 0.0,
+   "_OutlineSoftness": 0.0,
+   "_OutlineUVSpeedX": 0.0,
+   "_OutlineUVSpeedY": 0.0,
+   "_OutlineWidth": 0.1,
+   "_PerspectiveFilter": 0.875,
+   "_Reflectivity": 10.0,
+   "_ScaleRatioA": 0.9,
+   "_ScaleRatioB": 0.73125,
+   "_ScaleRatioC": 0.64125,
+   "_ScaleX": 1.0,
+   "_ScaleY": 1.0,
+   "_ShaderFlags": 0.0,
+   "_Sharpness": 0.0,
+   "_SpecularPower": 2.0,
+   "_Stencil": 0.0,
+   "_StencilComp": 8.0,
+   "_StencilOp": 0.0,
+   "_StencilReadMask": 255.0,
+   "_StencilWriteMask": 255.0,
+   "_TextureHeight": 1024.0,
+   "_TextureWidth": 1024.0,
+   "_UnderlayDilate": 0.0,
+   "_UnderlayOffsetX": 0.5,
+   "_UnderlayOffsetY": -0.5,
+   "_UnderlaySoftness": 0.05,
+   "_VertexOffsetX": 0.0,
+   "_VertexOffsetY": 0.0,
+   "_WeightBold": 0.75,
+   "_WeightNormal": 0.0
+  },
+  "colors": {
+   "_ClipRect": [
+    -32767.0,
+    -32767.0,
+    32767.0,
+    32767.0
+   ],
+   "_Color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_EnvMatrixRotation": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "_FaceColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_GlowColor": [
+    0.0,
+    1.0,
+    0.0,
+    0.5
+   ],
+   "_MaskCoord": [
+    0.0,
+    0.0,
+    32767.0,
+    32767.0
+   ],
+   "_OutlineColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_ReflectFaceColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_ReflectOutlineColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecularColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_UnderlayColor": [
+    0.0,
+    0.0,
+    0.0,
+    0.5
+   ]
+  }
+ },
+ "fcfcc102ebe208f4caf9f7be5dc35aca": {
+  "name": "MatEyeBag",
+  "shader_guid": "ef6ab58be7a5f3d4a95bdad801d5d5d2",
+  "shader_name": "Skin",
+  "keywords": "",
+  "textures": {
+   "_LUTTex": {
+    "guid": "115ce8207c22abc4f949d26b9d041050",
+    "asset": "Shader/PILUT.png"
+   },
+   "_MainTex": {
+    "guid": "abc00000000011077617397418953634",
+    "asset": "Cosmetic/Textures/face_d.png"
+   }
+  },
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BlendOp": 0.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 2.0,
+   "_Cutoff": 0.5,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossinessSource": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_RadiusScale": 1.0,
+   "_ReceiveShadows": 1.0,
+   "_SampleGI": 0.0,
+   "_Shiness": 200.0,
+   "_Shininess": 0.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessScale": 0.2,
+   "_SmoothnessSource": 0.0,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecSource": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    0.4245283,
+    0.17830981,
+    0.0,
+    1.0
+   ],
+   "_Color": [
+    1.6959504,
+    1.2079647,
+    1.2489156,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.19999996,
+    0.19999996,
+    0.19999996,
+    1.0
+   ]
+  }
+ },
+ "cb44b2b9ceeca984587b605c3dfb9118": {
+  "name": "MatTest",
+  "shader_guid": "8d2bb70cbf9db8d4da26e15b26e74248",
+  "shader_name": "8d2bb70cbf9db8d4da26e15b26e74248",
+  "keywords": "",
+  "textures": {},
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BlendOp": 0.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 1.0,
+   "_Cutoff": 0.5,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossinessSource": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 0.0,
+   "_SampleGI": 0.0,
+   "_Shininess": 0.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessSource": 0.0,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecSource": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    0.85882354,
+    0.27609527,
+    0.2,
+    1.0
+   ],
+   "_Color": [
+    0.85882354,
+    0.27609524,
+    0.19999996,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.19999996,
+    0.19999996,
+    0.19999996,
+    1.0
+   ]
+  }
+ },
+ "23f7c9845995e284895c7d2377fe02db": {
+  "name": "MatEyeOut",
+  "shader_guid": "8d2bb70cbf9db8d4da26e15b26e74248",
+  "shader_name": "8d2bb70cbf9db8d4da26e15b26e74248",
+  "keywords": "",
+  "textures": {
+   "_BaseMap": {
+    "guid": "abc00000000010049448062704470746",
+    "asset": "Cosmetic/Textures/cf_t_eyekage-DXT5.png"
+   },
+   "_EyeBallTex": {
+    "guid": "bddaa7384956ec74a8c8bf25f8424827",
+    "asset": "Cosmetic/Textures/cf_t_eye_white_00-DXT1.TGA"
+   },
+   "_EyeWhiteTex": {
+    "guid": "bddaa7384956ec74a8c8bf25f8424827",
+    "asset": "Cosmetic/Textures/cf_t_eye_white_00-DXT1.TGA"
+   },
+   "_MainTex": {
+    "guid": "abc00000000010049448062704470746",
+    "asset": "Cosmetic/Textures/cf_t_eyekage-DXT5.png"
+   }
+  },
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 2.0,
+   "_Cutoff": 0.5,
+   "_DepthFade": 10.0,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 10.0,
+   "_DstBlendAlpha": 10.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossinessSource": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_Mode": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 0.0,
+   "_Shininess": 0.0,
+   "_Smoothness": 0.371,
+   "_SmoothnessSource": 0.0,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecSource": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 1.0,
+   "_UVSec": 0.0,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 0.0
+  },
+  "colors": {
+   "_BaseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_Color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_EyeBallColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_EyeWhiteColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.19999996,
+    0.19999996,
+    0.19999996,
+    1.0
+   ]
+  }
+ },
+ "ee0714af2d974494f915971b8479ec15": {
+  "name": "MatFace",
+  "shader_guid": "ef6ab58be7a5f3d4a95bdad801d5d5d2",
+  "shader_name": "Skin",
+  "keywords": "",
+  "textures": {
+   "_LUTTex": {
+    "guid": "115ce8207c22abc4f949d26b9d041050",
+    "asset": "Shader/PILUT.png"
+   },
+   "_MainTex": {
+    "guid": "abc00000000011077617397418953634",
+    "asset": "Cosmetic/Textures/face_d.png"
+   },
+   "_NormalTex": {
+    "guid": "bf3e5af77ce12b34390e2bc09c307783",
+    "asset": "Cosmetic/Textures/face_n.TGA"
+   },
+   "_Smoothness": {
+    "guid": "abc00000000011077617397418953634",
+    "asset": "Cosmetic/Textures/face_d.png"
+   }
+  },
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 2.0,
+   "_Cutoff": 0.5,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_RadiusScale": 10.0,
+   "_ReceiveShadows": 1.0,
+   "_Shiness": 500.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessScale": 0.2,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_Color": [
+    6.5662994,
+    3.7289417,
+    2.3849294,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.19999996,
+    0.19999996,
+    0.19999996,
+    1.0
+   ]
+  }
+ },
+ "369f4fd4d545b184c9bec846f0263e24": {
+  "name": "MatEyebow",
+  "shader_guid": "8d2bb70cbf9db8d4da26e15b26e74248",
+  "shader_name": "8d2bb70cbf9db8d4da26e15b26e74248",
+  "keywords": "",
+  "textures": {
+   "_BaseMap": {
+    "guid": "abc00000000013537690623466095624",
+    "asset": "Cosmetic/Textures/cf_m_eyebrow_00_00_00-DXT5.png"
+   },
+   "_MainTex": {
+    "guid": "abc00000000013537690623466095624",
+    "asset": "Cosmetic/Textures/cf_m_eyebrow_00_00_00-DXT5.png"
+   }
+  },
+  "floats": {
+   "_AlphaClip": 1.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 2.0,
+   "_Cutoff": 0.701,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 10.0,
+   "_DstBlendAlpha": 10.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossinessSource": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_Shininess": 0.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessSource": 0.0,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecSource": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 1.0,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 0.0
+  },
+  "colors": {
+   "_BaseColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_Color": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.19999996,
+    0.19999996,
+    0.19999996,
+    1.0
+   ]
+  }
+ },
+ "075424c62d7a0a342ada569bf911cb54": {
+  "name": "MatHairBack",
+  "shader_guid": "5ef9330270f6c0241a072190aa65d030",
+  "shader_name": "Kajiya",
+  "keywords": "",
+  "textures": {
+   "_BaseMap": {
+    "guid": "abc00000000014635220308653142419",
+    "asset": "Cosmetic/Textures/cf_t_hairback_00_01-DXT5.png"
+   },
+   "_MainTex": {
+    "guid": "abc00000000014635220308653142419",
+    "asset": "Cosmetic/Textures/cf_t_hairback_00_01-DXT5.png"
+   },
+   "_SwizzleTex": {
+    "guid": "d843506a61d89b442a4e57513a25d709",
+    "asset": "Shader/Hair_Swizzle.png"
+   }
+  },
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 2.0,
+   "_Cutoff": 0.5,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_Gloss": 200.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_Smoothness": 0.0,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_SwizzleStrength": 0.377,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    0.8666667,
+    0.0,
+    0.6666667,
+    1.0
+   ],
+   "_Color": [
+    0.3207547,
+    0.28292987,
+    0.28292987,
+    1.0
+   ],
+   "_DiffuseColor": [
+    0.19201544,
+    0.19201544,
+    0.19201544,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.19999996,
+    0.19999996,
+    0.19999996,
+    1.0
+   ],
+   "_SpecularColor": [
+    1.0,
+    1.0,
+    1.0,
+    0.08627451
+   ]
+  }
+ },
+ "d3c30d18b3a22f9459da901e3259eda5": {
+  "name": "MatEyeWhite",
+  "shader_guid": "8d2bb70cbf9db8d4da26e15b26e74248",
+  "shader_name": "8d2bb70cbf9db8d4da26e15b26e74248",
+  "keywords": "",
+  "textures": {
+   "_BaseMap": {
+    "guid": "bddaa7384956ec74a8c8bf25f8424827",
+    "asset": "Cosmetic/Textures/cf_t_eye_white_00-DXT1.TGA"
+   },
+   "_EyeBallTex": {
+    "guid": "bddaa7384956ec74a8c8bf25f8424827",
+    "asset": "Cosmetic/Textures/cf_t_eye_white_00-DXT1.TGA"
+   },
+   "_EyeWhiteTex": {
+    "guid": "bddaa7384956ec74a8c8bf25f8424827",
+    "asset": "Cosmetic/Textures/cf_t_eye_white_00-DXT1.TGA"
+   },
+   "_MainTex": {
+    "guid": "bddaa7384956ec74a8c8bf25f8424827",
+    "asset": "Cosmetic/Textures/cf_t_eye_white_00-DXT1.TGA"
+   }
+  },
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 2.0,
+   "_Cutoff": 0.111,
+   "_DepthFade": 10.0,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 10.0,
+   "_DstBlendAlpha": 10.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossinessSource": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_Mode": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 0.0,
+   "_Shininess": 0.0,
+   "_Smoothness": 0.371,
+   "_SmoothnessSource": 0.0,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecSource": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 1.0,
+   "_UVSec": 0.0,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 0.0
+  },
+  "colors": {
+   "_BaseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_Color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_EyeBallColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_EyeWhiteColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.19999996,
+    0.19999996,
+    0.19999996,
+    1.0
+   ]
+  }
+ },
+ "ce8598c81c3098f4ca9e057c3189b915": {
+  "name": "MatBody",
+  "shader_guid": "ef6ab58be7a5f3d4a95bdad801d5d5d2",
+  "shader_name": "Skin",
+  "keywords": "",
+  "textures": {
+   "_LUTTex": {
+    "guid": "115ce8207c22abc4f949d26b9d041050",
+    "asset": "Shader/PILUT.png"
+   },
+   "_MainTex": {
+    "guid": "abc00000000000752951557220034859",
+    "asset": "Cosmetic/Textures/body_d.png"
+   },
+   "_NormalTex": {
+    "guid": "abc00000000017012288163329167593",
+    "asset": "Cosmetic/Textures/cf_n_body_00_00-ARGB32.png"
+   },
+   "_Smoothness": {
+    "guid": "abc00000000013538824303742220135",
+    "asset": "Cosmetic/Textures/cf_s_body_00_00_00-RGB24.png"
+   }
+  },
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 2.0,
+   "_Cutoff": 0.5,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_RadiusScale": 100.0,
+   "_ReceiveShadows": 1.0,
+   "_Shiness": 500.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessScale": 0.2,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_Color": [
+    3.7321324,
+    1.6979011,
+    1.0386595,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.19999996,
+    0.19999996,
+    0.19999996,
+    1.0
+   ]
+  }
+ },
+ "3ce94d67bf57deb4a92bcd296ff33c81": {
+  "name": "MatShoe",
+  "shader_guid": "933532a4fcc9baf4fa0491de14d08ed7",
+  "shader_name": "URP/Lit",
+  "keywords": "",
+  "textures": {
+   "_BaseMap": {
+    "guid": "abc00000000008612711652799577961",
+    "asset": ""
+   },
+   "_MainTex": {
+    "guid": "abc00000000008612711652799577961",
+    "asset": ""
+   }
+  },
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 2.0,
+   "_Cutoff": 0.5,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.04,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_Smoothness": 0.0,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_Color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.19999996,
+    0.19999996,
+    0.19999996,
+    1.0
+   ]
+  }
+ },
+ "6e8b6378fc8789e479b4646b5de04dca": {
+  "name": "MatTongue",
+  "shader_guid": "0000000000000000f000000000000000",
+  "shader_name": "0000000000000000f000000000000000",
+  "keywords": "",
+  "textures": {},
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 2.0,
+   "_Cutoff": 0.5,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_Color": [
+    0.8207547,
+    0.058072258,
+    0.058072258,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.19999996,
+    0.19999996,
+    0.19999996,
+    1.0
+   ]
+  }
+ },
+ "33199aa539cff864da128b93efcc454b": {
+  "name": "MatHairFront",
+  "shader_guid": "5ef9330270f6c0241a072190aa65d030",
+  "shader_name": "Kajiya",
+  "keywords": "",
+  "textures": {
+   "_MainTex": {
+    "guid": "abc00000000001278747643984849478",
+    "asset": "Cosmetic/Textures/cf_t_hairfront_03_01-DXT5.png"
+   },
+   "_SwizzleTex": {
+    "guid": "d843506a61d89b442a4e57513a25d709",
+    "asset": "Shader/Hair_Swizzle.png"
+   }
+  },
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 2.0,
+   "_Cutoff": 0.5,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_Gloss": 200.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_Smoothness": 0.0,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_SwizzleStrength": 0.377,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_Color": [
+    0.8666667,
+    0.0,
+    0.6666667,
+    1.0
+   ],
+   "_DiffuseColor": [
+    0.16037738,
+    0.16037738,
+    0.16037738,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.19999996,
+    0.19999996,
+    0.19999996,
+    1.0
+   ],
+   "_SpecularColor": [
+    1.0,
+    1.0,
+    1.0,
+    0.08627451
+   ]
+  }
+ },
+ "6b018c5893ff73f4f8a021a850422c52": {
+  "name": "MatEyelash",
+  "shader_guid": "8d2bb70cbf9db8d4da26e15b26e74248",
+  "shader_name": "8d2bb70cbf9db8d4da26e15b26e74248",
+  "keywords": "",
+  "textures": {
+   "_BaseMap": {
+    "guid": "abc00000000006081318525252499943",
+    "asset": "Cosmetic/Textures/eyelash.png"
+   },
+   "_MainTex": {
+    "guid": "abc00000000006081318525252499943",
+    "asset": "Cosmetic/Textures/eyelash.png"
+   }
+  },
+  "floats": {
+   "_AlphaClip": 1.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 2.0,
+   "_Cutoff": 0.245,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 10.0,
+   "_DstBlendAlpha": 10.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossinessSource": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_Shininess": 0.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessSource": 0.0,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecSource": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 1.0,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 0.0
+  },
+  "colors": {
+   "_BaseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_Color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.19999996,
+    0.19999996,
+    0.19999996,
+    1.0
+   ]
+  }
+ },
+ "6b6fd46c799a12444abad21fbf4f45b4": {
+  "name": "MatEyeShadow",
+  "shader_guid": "8d2bb70cbf9db8d4da26e15b26e74248",
+  "shader_name": "8d2bb70cbf9db8d4da26e15b26e74248",
+  "keywords": "",
+  "textures": {
+   "_EyeBallTex": {
+    "guid": "6612028dfa696114ca870af4d4ec6be5",
+    "asset": "Cosmetic/Textures/eyelight.TGA"
+   }
+  },
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BlendOp": 0.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_ColorMask": 15.0,
+   "_Cull": 2.0,
+   "_Cutoff": 0.5,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossinessSource": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_SampleGI": 0.0,
+   "_Shininess": 0.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessSource": 0.0,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecSource": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Stencil": 0.0,
+   "_StencilComp": 8.0,
+   "_StencilOp": 0.0,
+   "_StencilReadMask": 255.0,
+   "_StencilWriteMask": 255.0,
+   "_Surface": 0.0,
+   "_UseUIAlphaClip": 0.0,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    0.30588222,
+    1.0,
+    0.0,
+    1.0
+   ],
+   "_Color": [
+    0.3058822,
+    1.0,
+    0.0,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_EyeBallColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_EyeHighlightColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_EyeWhiteColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.19999996,
+    0.19999996,
+    0.19999996,
+    1.0
+   ]
+  }
+ },
+ "773f445d8b7f9df45891fa5499331bb4": {
+  "name": "MatEyeBall",
+  "shader_guid": "eecb9c4fcc06dd34b8cccd9be697d3c8",
+  "shader_name": "Eyes",
+  "keywords": "",
+  "textures": {
+   "_BaseMap": {
+    "guid": "67675b69995d45143bbaf48e537da1c8",
+    "asset": "Cosmetic/Textures/cf_m_eye_00_00_00-DXT5.TGA"
+   },
+   "_EyeBallTex": {
+    "guid": "67675b69995d45143bbaf48e537da1c8",
+    "asset": "Cosmetic/Textures/cf_m_eye_00_00_00-DXT5.TGA"
+   },
+   "_EyeHighlightTex": {
+    "guid": "6612028dfa696114ca870af4d4ec6be5",
+    "asset": "Cosmetic/Textures/eyelight.TGA"
+   },
+   "_EyeWhiteTex": {
+    "guid": "bddaa7384956ec74a8c8bf25f8424827",
+    "asset": "Cosmetic/Textures/cf_t_eye_white_00-DXT1.TGA"
+   },
+   "_MainTex": {
+    "guid": "67675b69995d45143bbaf48e537da1c8",
+    "asset": "Cosmetic/Textures/cf_m_eye_00_00_00-DXT5.TGA"
+   }
+  },
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 2.0,
+   "_Cutoff": 0.5,
+   "_DepthFade": 10.0,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 10.0,
+   "_DstBlendAlpha": 10.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossinessSource": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 0.0,
+   "_Shininess": 0.0,
+   "_Smoothness": 0.0,
+   "_SmoothnessSource": 0.0,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecSource": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 1.0,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 0.0
+  },
+  "colors": {
+   "_BaseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_Color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_EyeBallColor": [
+    0.8301887,
+    0.8301887,
+    0.8301887,
+    1.0
+   ],
+   "_EyeHighlightColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_EyeWhiteColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.19999996,
+    0.19999996,
+    0.19999996,
+    1.0
+   ]
+  }
+ },
+ "5fd950db5447f464d8eb9324c91d5dc4": {
+  "name": "MatTeeth",
+  "shader_guid": "0000000000000000f000000000000000",
+  "shader_name": "0000000000000000f000000000000000",
+  "keywords": "",
+  "textures": {},
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 2.0,
+   "_Cutoff": 0.5,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_Color": [
+    0.9056604,
+    0.78693086,
+    0.6963332,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.19999996,
+    0.19999996,
+    0.19999996,
+    1.0
+   ]
+  }
+ },
+ "abc00000000014572184937887650794": {
+  "name": "M_Skin_Bust3_body",
+  "shader_guid": "933532a4fcc9baf4fa0491de14d08ed7",
+  "shader_name": "URP/Lit",
+  "keywords": "",
+  "textures": {},
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 2.0,
+   "_Cutoff": 0.333,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_UVSec": 0.0,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_Color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ]
+  }
+ },
+ "abc00000000004522779757451982832": {
+  "name": "testhair",
+  "shader_guid": "933532a4fcc9baf4fa0491de14d08ed7",
+  "shader_name": "URP/Lit",
+  "keywords": "",
+  "textures": {
+   "_BumpMap": {
+    "guid": "abc00000000001278747643984849478",
+    "asset": "Cosmetic/Textures/cf_t_hairfront_03_01-DXT5.png"
+   }
+  },
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 0.0,
+   "_Cutoff": 0.333,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_UVSec": 0.0,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_Color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ]
+  }
+ },
+ "abc00000000018411405283133923438": {
+  "name": "testhair_back",
+  "shader_guid": "933532a4fcc9baf4fa0491de14d08ed7",
+  "shader_name": "URP/Lit",
+  "keywords": "",
+  "textures": {
+   "_BumpMap": {
+    "guid": "abc00000000014635220308653142419",
+    "asset": "Cosmetic/Textures/cf_t_hairback_00_01-DXT5.png"
+   }
+  },
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 0.0,
+   "_Cutoff": 0.333,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_UVSec": 0.0,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_Color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ]
+  }
+ },
+ "abc00000000005027088173390263583": {
+  "name": "DefaultMaterial",
+  "shader_guid": "933532a4fcc9baf4fa0491de14d08ed7",
+  "shader_name": "URP/Lit",
+  "keywords": "",
+  "textures": {
+   "_BaseMap": {
+    "guid": "abc00000000008116616016945945073",
+    "asset": "Engine/EngineMaterials/T_Default_Material_Grid_M.png"
+   },
+   "_BumpMap": {
+    "guid": "abc00000000015462060658943685304",
+    "asset": "Engine/EngineMaterials/T_Default_Material_Grid_N.png"
+   },
+   "_MainTex": {
+    "guid": "abc00000000008116616016945945073",
+    "asset": "Engine/EngineMaterials/T_Default_Material_Grid_M.png"
+   }
+  },
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 0.0,
+   "_Cutoff": 0.333,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_UVSec": 0.0,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_Color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ]
+  }
+ },
+ "abc00000000001920122928264972054": {
+  "name": "WorldGridMaterial",
+  "shader_guid": "933532a4fcc9baf4fa0491de14d08ed7",
+  "shader_name": "URP/Lit",
+  "keywords": "",
+  "textures": {
+   "_BaseMap": {
+    "guid": "abc00000000008116616016945945073",
+    "asset": "Engine/EngineMaterials/T_Default_Material_Grid_M.png"
+   },
+   "_BumpMap": {
+    "guid": "abc00000000015462060658943685304",
+    "asset": "Engine/EngineMaterials/T_Default_Material_Grid_N.png"
+   },
+   "_MainTex": {
+    "guid": "abc00000000008116616016945945073",
+    "asset": "Engine/EngineMaterials/T_Default_Material_Grid_M.png"
+   }
+  },
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 0.0,
+   "_Cutoff": 0.333,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_UVSec": 0.0,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_Color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ]
+  }
+ },
+ "abc00000000002473856770013928560": {
+  "name": "jiemao",
+  "shader_guid": "0000000000000000f000000000000000",
+  "shader_name": "0000000000000000f000000000000000",
+  "keywords": "",
+  "textures": {
+   "_MainTex": {
+    "guid": "abc00000000006081318525252499943",
+    "asset": "Cosmetic/Textures/eyelash.png"
+   }
+  },
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 0.0,
+   "_Cutoff": 0.333,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_UVSec": 0.0,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_Color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ]
+  }
+ },
+ "abc00000000013688305597971294851": {
+  "name": "meimao",
+  "shader_guid": "8d2bb70cbf9db8d4da26e15b26e74248",
+  "shader_name": "8d2bb70cbf9db8d4da26e15b26e74248",
+  "keywords": "",
+  "textures": {
+   "_BaseMap": {
+    "guid": "abc00000000013537690623466095624",
+    "asset": "Cosmetic/Textures/cf_m_eyebrow_00_00_00-DXT5.png"
+   },
+   "_MainTex": {
+    "guid": "abc00000000013537690623466095624",
+    "asset": "Cosmetic/Textures/cf_m_eyebrow_00_00_00-DXT5.png"
+   }
+  },
+  "floats": {
+   "_AlphaClip": 1.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 2.0,
+   "_Cutoff": 0.333,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 10.0,
+   "_DstBlendAlpha": 10.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossinessSource": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_Shininess": 0.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessSource": 0.0,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecSource": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 1.0,
+   "_UVSec": 0.0,
+   "_WorkflowMode": 0.0,
+   "_ZWrite": 0.0
+  },
+  "colors": {
+   "_BaseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_Color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.7075472,
+    0.7075472,
+    0.7075472,
+    0.5
+   ]
+  }
+ },
+ "abc00000000009657154313666233172": {
+  "name": "TT_Inst",
+  "shader_guid": "933532a4fcc9baf4fa0491de14d08ed7",
+  "shader_name": "URP/Lit",
+  "keywords": "",
+  "textures": {},
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 2.0,
+   "_Cutoff": 0.333,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_UVSec": 0.0,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_Color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ]
+  }
+ },
+ "abc00000000005933445460610751846": {
+  "name": "face",
+  "shader_guid": "ef6ab58be7a5f3d4a95bdad801d5d5d2",
+  "shader_name": "Skin",
+  "keywords": "",
+  "textures": {
+   "_BaseMap": {
+    "guid": "abc00000000011077617397418953634",
+    "asset": "Cosmetic/Textures/face_d.png"
+   },
+   "_MainTex": {
+    "guid": "abc00000000011077617397418953634",
+    "asset": "Cosmetic/Textures/face_d.png"
+   }
+  },
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 2.0,
+   "_Cutoff": 0.333,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossinessSource": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_RadiusScale": 1.0,
+   "_ReceiveShadows": 1.0,
+   "_Shiness": 100.0,
+   "_Shininess": 0.0,
+   "_Smoothness": 0.0,
+   "_SmoothnessSource": 0.0,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecSource": 0.0,
+   "_SpecularHighlights": 0.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_UVSec": 0.0,
+   "_WorkflowMode": 0.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_Color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    1.0,
+    1.0,
+    1.0,
+    0.5
+   ]
+  }
+ },
+ "abc00000000005627966042527853686": {
+  "name": "outeye",
+  "shader_guid": "933532a4fcc9baf4fa0491de14d08ed7",
+  "shader_name": "URP/Lit",
+  "keywords": "",
+  "textures": {
+   "_BaseMap": {
+    "guid": "abc00000000010049448062704470746",
+    "asset": "Cosmetic/Textures/cf_t_eyekage-DXT5.png"
+   },
+   "_MainTex": {
+    "guid": "abc00000000010049448062704470746",
+    "asset": "Cosmetic/Textures/cf_t_eyekage-DXT5.png"
+   }
+  },
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 0.0,
+   "_Cutoff": 0.333,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_UVSec": 0.0,
+   "_WorkflowMode": 0.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_Color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ]
+  }
+ },
+ "abc00000000012984593948274671035": {
+  "name": "cloth01_Inst",
+  "shader_guid": "933532a4fcc9baf4fa0491de14d08ed7",
+  "shader_name": "URP/Lit",
+  "keywords": "",
+  "textures": {
+   "_BaseMap": {
+    "guid": "abc00000000004848463766375013415",
+    "asset": "Bust/Textures/skin_h.png"
+   },
+   "_MainTex": {
+    "guid": "abc00000000004848463766375013415",
+    "asset": "Bust/Textures/skin_h.png"
+   }
+  },
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 2.0,
+   "_Cutoff": 0.333,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_UVSec": 0.0,
+   "_WorkflowMode": 0.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_Color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ]
+  }
+ },
+ "f6cb0f85d2eb5a04e8d09f4e1080e66c": {
+  "name": "MaterialInstanceDynamic_0",
+  "shader_guid": "933532a4fcc9baf4fa0491de14d08ed7",
+  "shader_name": "URP/Lit",
+  "keywords": "",
+  "textures": {},
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 2.0,
+   "_Cutoff": 0.5,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_WorkflowMode": 0.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_Color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "87797d4fabcbfd144abd138e56d75291": {
+  "name": "Fbx Default Material 7",
+  "shader_guid": "933532a4fcc9baf4fa0491de14d08ed7",
+  "shader_name": "URP/Lit",
+  "keywords": "",
+  "textures": {},
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 2.0,
+   "_Cutoff": 0.5,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    0.72,
+    0.72,
+    0.72,
+    1.0
+   ],
+   "_Color": [
+    0.72,
+    0.72,
+    0.72,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.19999996,
+    0.19999996,
+    0.19999996,
+    1.0
+   ]
+  }
+ },
+ "ee982e34736485e4da815daf9253f1e4": {
+  "name": "Fbx Default Material 6",
+  "shader_guid": "933532a4fcc9baf4fa0491de14d08ed7",
+  "shader_name": "URP/Lit",
+  "keywords": "",
+  "textures": {},
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 2.0,
+   "_Cutoff": 0.5,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    0.72,
+    0.72,
+    0.72,
+    1.0
+   ],
+   "_Color": [
+    0.72,
+    0.72,
+    0.72,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.19999996,
+    0.19999996,
+    0.19999996,
+    1.0
+   ]
+  }
+ },
+ "963547d9b172cbd46944d7731394e45d": {
+  "name": "jiemao",
+  "shader_guid": "933532a4fcc9baf4fa0491de14d08ed7",
+  "shader_name": "URP/Lit",
+  "keywords": "",
+  "textures": {},
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 2.0,
+   "_Cutoff": 0.5,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    0.2158605,
+    0.2158605,
+    0.2158605,
+    1.0
+   ],
+   "_Color": [
+    0.21586046,
+    0.21586046,
+    0.21586046,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.19999996,
+    0.19999996,
+    0.19999996,
+    1.0
+   ]
+  }
+ },
+ "93b4f1c1930a53b4eac4248f8546b7fe": {
+  "name": "meimao",
+  "shader_guid": "933532a4fcc9baf4fa0491de14d08ed7",
+  "shader_name": "URP/Lit",
+  "keywords": "",
+  "textures": {},
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 2.0,
+   "_Cutoff": 0.5,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    0.2158605,
+    0.2158605,
+    0.2158605,
+    1.0
+   ],
+   "_Color": [
+    0.21586046,
+    0.21586046,
+    0.21586046,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.19999996,
+    0.19999996,
+    0.19999996,
+    1.0
+   ]
+  }
+ },
+ "95c91bfa95d4ed54baec5817c0fd8732": {
+  "name": "Fbx Default Material 0",
+  "shader_guid": "933532a4fcc9baf4fa0491de14d08ed7",
+  "shader_name": "URP/Lit",
+  "keywords": "",
+  "textures": {},
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 2.0,
+   "_Cutoff": 0.5,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    0.72,
+    0.72,
+    0.72,
+    1.0
+   ],
+   "_Color": [
+    0.72,
+    0.72,
+    0.72,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.19999996,
+    0.19999996,
+    0.19999996,
+    1.0
+   ]
+  }
+ },
+ "c6cef31ac5c2f7a45974f425a046c75f": {
+  "name": "Fbx Default Material 1",
+  "shader_guid": "933532a4fcc9baf4fa0491de14d08ed7",
+  "shader_name": "URP/Lit",
+  "keywords": "",
+  "textures": {},
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 2.0,
+   "_Cutoff": 0.5,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    0.72,
+    0.72,
+    0.72,
+    1.0
+   ],
+   "_Color": [
+    0.72,
+    0.72,
+    0.72,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.19999996,
+    0.19999996,
+    0.19999996,
+    1.0
+   ]
+  }
+ },
+ "827811729e0343b4aa874a7ea728032c": {
+  "name": "TT_Inst",
+  "shader_guid": "933532a4fcc9baf4fa0491de14d08ed7",
+  "shader_name": "URP/Lit",
+  "keywords": "",
+  "textures": {},
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 2.0,
+   "_Cutoff": 0.5,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "_Color": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.19999996,
+    0.19999996,
+    0.19999996,
+    1.0
+   ]
+  }
+ },
+ "b92ec9b1edd0e5043822abb4219e4234": {
+  "name": "Fbx Default Material 10",
+  "shader_guid": "933532a4fcc9baf4fa0491de14d08ed7",
+  "shader_name": "URP/Lit",
+  "keywords": "",
+  "textures": {},
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 2.0,
+   "_Cutoff": 0.5,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    0.72,
+    0.72,
+    0.72,
+    1.0
+   ],
+   "_Color": [
+    0.72,
+    0.72,
+    0.72,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.19999996,
+    0.19999996,
+    0.19999996,
+    1.0
+   ]
+  }
+ },
+ "6492dc4dce9884b44a53a959de81e986": {
+  "name": "Fbx Default Material 11",
+  "shader_guid": "933532a4fcc9baf4fa0491de14d08ed7",
+  "shader_name": "URP/Lit",
+  "keywords": "",
+  "textures": {},
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 2.0,
+   "_Cutoff": 0.5,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    0.72,
+    0.72,
+    0.72,
+    1.0
+   ],
+   "_Color": [
+    0.72,
+    0.72,
+    0.72,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.19999996,
+    0.19999996,
+    0.19999996,
+    1.0
+   ]
+  }
+ },
+ "38a3937ff9756b946a5822b39eb07a9b": {
+  "name": "Fbx Default Material 5",
+  "shader_guid": "933532a4fcc9baf4fa0491de14d08ed7",
+  "shader_name": "URP/Lit",
+  "keywords": "",
+  "textures": {},
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 2.0,
+   "_Cutoff": 0.5,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    0.72,
+    0.72,
+    0.72,
+    1.0
+   ],
+   "_Color": [
+    0.72,
+    0.72,
+    0.72,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.19999996,
+    0.19999996,
+    0.19999996,
+    1.0
+   ]
+  }
+ },
+ "92b2ebaa4217acb4baddd7da0e4b337e": {
+  "name": "Fbx Default Material 9",
+  "shader_guid": "933532a4fcc9baf4fa0491de14d08ed7",
+  "shader_name": "URP/Lit",
+  "keywords": "",
+  "textures": {},
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 2.0,
+   "_Cutoff": 0.5,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    0.72,
+    0.72,
+    0.72,
+    1.0
+   ],
+   "_Color": [
+    0.72,
+    0.72,
+    0.72,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.19999996,
+    0.19999996,
+    0.19999996,
+    1.0
+   ]
+  }
+ },
+ "b3ea3159edb48c64c84f532c56905901": {
+  "name": "Fbx Default Material 8",
+  "shader_guid": "933532a4fcc9baf4fa0491de14d08ed7",
+  "shader_name": "URP/Lit",
+  "keywords": "",
+  "textures": {},
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 2.0,
+   "_Cutoff": 0.5,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    0.72,
+    0.72,
+    0.72,
+    1.0
+   ],
+   "_Color": [
+    0.72,
+    0.72,
+    0.72,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.19999996,
+    0.19999996,
+    0.19999996,
+    1.0
+   ]
+  }
+ },
+ "6413c2bcc91903b46b0c869e4d81943a": {
+  "name": "face",
+  "shader_guid": "933532a4fcc9baf4fa0491de14d08ed7",
+  "shader_name": "URP/Lit",
+  "keywords": "",
+  "textures": {},
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 2.0,
+   "_Cutoff": 0.5,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "_Color": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.19999996,
+    0.19999996,
+    0.19999996,
+    1.0
+   ]
+  }
+ },
+ "22603cc5527dc0d4d8a7c5f6960dd834": {
+  "name": "outeye",
+  "shader_guid": "933532a4fcc9baf4fa0491de14d08ed7",
+  "shader_name": "URP/Lit",
+  "keywords": "",
+  "textures": {},
+  "floats": {
+   "_AlphaClip": 0.0,
+   "_AlphaToMask": 0.0,
+   "_Blend": 0.0,
+   "_BlendModePreserveSpecular": 1.0,
+   "_BumpScale": 1.0,
+   "_ClearCoatMask": 0.0,
+   "_ClearCoatSmoothness": 0.0,
+   "_Cull": 2.0,
+   "_Cutoff": 0.5,
+   "_DetailAlbedoMapScale": 1.0,
+   "_DetailNormalMapScale": 1.0,
+   "_DstBlend": 0.0,
+   "_DstBlendAlpha": 0.0,
+   "_EnvironmentReflections": 1.0,
+   "_GlossMapScale": 0.0,
+   "_Glossiness": 0.0,
+   "_GlossyReflections": 0.0,
+   "_Metallic": 0.0,
+   "_OcclusionStrength": 1.0,
+   "_Parallax": 0.005,
+   "_QueueOffset": 0.0,
+   "_ReceiveShadows": 1.0,
+   "_Smoothness": 0.5,
+   "_SmoothnessTextureChannel": 0.0,
+   "_SpecularHighlights": 1.0,
+   "_SrcBlend": 1.0,
+   "_SrcBlendAlpha": 1.0,
+   "_Surface": 0.0,
+   "_WorkflowMode": 1.0,
+   "_ZWrite": 1.0
+  },
+  "colors": {
+   "_BaseColor": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "_Color": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "_EmissionColor": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "_SpecColor": [
+    0.19999996,
+    0.19999996,
+    0.19999996,
+    1.0
+   ]
+  }
+ }
+}

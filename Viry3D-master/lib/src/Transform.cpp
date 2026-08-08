@@ -43,9 +43,12 @@ namespace Viry3D
 	{
         if (m_parent.lock() != parent)
         {
-            Vector3 position = this->GetPosition();
-            Quaternion rotation = this->GetRotation();
-            Vector3 scale = this->GetScale();
+            // Save LOCAL transforms — saving WORLD transforms triggers
+            // UpdateMatrix on a parent chain that may have stale or
+            // zero matrices, which propagates zeros into local scale.
+            Vector3 local_pos = m_local_position;
+            Quaternion local_rot = m_local_rotation;
+            Vector3 local_scl = m_local_scale;
 
             auto old_parent = m_parent.lock();
             if (old_parent)
@@ -67,9 +70,13 @@ namespace Viry3D
                 m_parent = parent;
             }
 
-            this->SetPosition(position);
-            this->SetRotation(rotation);
-            this->SetScale(scale);
+            // Restore the local transforms directly — the caller
+            // (ReadGameObject or AppAvatarDemo) will set the correct
+            // local values via SetLocalPosition/Rotation/Scale.
+            m_local_position = local_pos;
+            m_local_rotation = local_rot;
+            m_local_scale = local_scl;
+            this->MarkDirty();
 
             this->GetGameObject()->SetActive(this->GetGameObject()->IsActiveSelf());
         }

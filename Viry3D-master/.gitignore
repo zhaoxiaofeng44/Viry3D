@@ -11,6 +11,7 @@ local.properties
 viry3d.lib
 build
 build_mac
+build_avatar_test
 .vs
 .gradle
 .idea
@@ -35,4 +36,8 @@ Makefile
 *.so
 *.exe
 lib/src/old/
-*.app
+*.appapp/bin/Assets/Resources/res/model/hs.bak_newpipeline/
+tool/fbx_export/dump/
+tool/fbx_export/asset_backup/
+tool/fbx_export/hs.bak_oldpipeline/
+tool/fbx_export/__pycache__/

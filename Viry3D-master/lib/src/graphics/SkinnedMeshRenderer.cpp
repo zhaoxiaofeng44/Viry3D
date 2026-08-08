@@ -171,6 +171,15 @@ namespace Viry3D
 
             for (int i = 0; i < bone_count; ++i)
             {
+                // a bone path that failed to resolve leaves an expired weak
+                // ref; write identity rows instead of dereferencing null
+                if (m_bones[i].expired())
+                {
+                    m_bone_vectors[i * 3 + 0] = Vector4(1, 0, 0, 0);
+                    m_bone_vectors[i * 3 + 1] = Vector4(0, 1, 0, 0);
+                    m_bone_vectors[i * 3 + 2] = Vector4(0, 0, 1, 0);
+                    continue;
+                }
                 Matrix4x4 mat = m_bones[i].lock()->GetLocalToWorldMatrix() * bindposes[i];
 
 				m_bone_vectors[i * 3 + 0] = mat.GetRow(0);
