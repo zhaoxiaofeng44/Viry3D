@@ -231,13 +231,13 @@ namespace Viry3D
 
             // hemispherical environment fill (see HS/CharaCommon.lua skin_fs):
             // a soft, slightly warm ambient so shadowed skin keeps detail
-            Light::SetAmbientColor(Color(0.66f, 0.63f, 0.61f, 1));
+            Light::SetAmbientColor(Color(0.62f, 0.59f, 0.57f, 1));
 
             // key light fixed at the character's upper-left-front
             auto light = GameObject::Create("")->AddComponent<Light>();
             light->GetTransform()->SetRotation(Quaternion::Euler(38, -35, 0));
             light->SetType(LightType::Directional);
-            light->SetIntensity(1.0f);
+            light->SetIntensity(0.75f);
             light->SetColor(Color(1.0f, 0.96f, 0.90f, 1));
         }
 

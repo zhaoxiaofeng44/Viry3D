@@ -192,8 +192,14 @@ void main()
 
 	vec4 albedo = texture(u_texture, v_uv) * u_color;
 
-	float nl = clamp(dot(normal, light_dir) * 0.5 + 0.5, 0.0, 1.0);
-	vec3 color = albedo.rgb * (u_light_color.rgb * nl + u_ambient_color.rgb);
+	// hemispherical ambient (matches the skin pass) so decals/hair share the
+	// character's exposure and don't blow out when the key light stacks on top
+	vec3 sky = u_ambient_color.rgb;
+	vec3 ground = u_ambient_color.rgb * vec3(0.5, 0.45, 0.45);
+	vec3 ambient = mix(ground, sky, normal.y * 0.5 + 0.5);
+
+	float nl = clamp(dot(normal, light_dir), 0.0, 1.0);
+	vec3 color = albedo.rgb * (u_light_color.rgb * nl + ambient);
 
 #if (LIGHT_ADD_ON == 1)
 	o_color = vec4(0.0);
