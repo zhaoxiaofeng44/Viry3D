@@ -42,7 +42,7 @@ SHADER_MAP = {
     "Skin": "HS/Skin",
     "Kajiya": "HS/Hair",
     "Eyes": "HS/Transparent",
-    "URP/Lit": "HS/Skin",
+    "URP/Lit": "Diffuse",  # plain lit, not skin shading (shoes/UE-port garment mats)
     "8d2bb70cbf9db8d4da26e15b26e74248": "HS/Transparent",  # unlit transparent (eyes/brows/lashes)
     "0000000000000000f000000000000000": "HS/Skin",          # builtin (teeth/tongue)
 }
@@ -258,7 +258,16 @@ def build_material(mat_guid, materials, out_dir, material_cache, texture_cache):
         um = {"name": "default", "shader_name": "Skin", "textures": {}}
 
     shader = SHADER_MAP.get(um["shader_name"], "HS/Skin")
-    properties = [("u_color", vf.PROP_COLOR, (1.0, 1.0, 1.0, 1.0)),
+
+    # u_color only applies to opaque lit shaders (HS/Skin, Diffuse) where it is a
+    # genuine base tint (tongue red, teeth off-white). For decal/hair shaders the
+    # texture must dominate and a tinted u_color corrupts them (the Kajiya hair
+    # magenta _Color is a sheen param; the MatTest red is a debug placeholder).
+    if shader in ("HS/Skin", "Diffuse"):
+        base_color = tuple(um.get("colors", {}).get("_Color") or um.get("colors", {}).get("_BaseColor") or [1.0, 1.0, 1.0, 1.0])
+    else:
+        base_color = (1.0, 1.0, 1.0, 1.0)
+    properties = [("u_color", vf.PROP_COLOR, base_color),
                   ("u_skin_params", vf.PROP_VECTOR, skin_params_for(um["name"]))]
 
     tex_info = um["textures"].get("_MainTex") or um["textures"].get("_BaseMap") or {}
