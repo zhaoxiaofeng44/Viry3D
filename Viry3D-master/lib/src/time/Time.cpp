@@ -142,6 +142,12 @@ namespace Viry3D
 	{
 		float time = Time::GetRealTimeSinceStartup();
 		Time::m_time_delta = time - Time::m_time;
+		// gettimeofday is wall-clock and can step backward on NTP sync; a
+		// negative frame delta asserts in ImGui and poisons dt consumers
+		if (Time::m_time_delta < 0)
+		{
+			Time::m_time_delta = 0;
+		}
 		Time::m_time = time;
 
 		if (Time::m_time_record < 0)

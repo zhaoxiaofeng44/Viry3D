@@ -2140,11 +2140,36 @@ bool ImGui::SliderBehaviorT(const ImRect& bb, ImGuiID id, ImGuiDataType data_typ
         float clicked_t = 0.0f;
         if (g.ActiveIdSource == ImGuiInputSource_Mouse)
         {
+            // drag-direction disambiguation so slider lists stay scrollable
+            // by dragging: the value is not applied while the gesture could
+            // still be a vertical scroll (dead zone); a clearly vertical drag
+            // releases the widget so the window's drag-scroll takes over; a
+            // plain click still sets the value on release
+            const float drag_dx = g.IO.MousePos.x - g.IO.MouseClickedPos[0].x;
+            const float drag_dy = g.IO.MousePos.y - g.IO.MouseClickedPos[0].y;
+            const float drag_adx = ImFabs(drag_dx);
+            const float drag_ady = ImFabs(drag_dy);
+            const bool vertical_scroll_gesture = !g.ActiveIdHasBeenEdited && g.IO.MouseDown[0] &&
+                drag_ady > 8.0f && drag_ady > drag_adx * 1.2f;
+            const bool hold_value = !g.ActiveIdHasBeenEdited && drag_adx <= 6.0f && drag_ady <= 6.0f;
+
             if (!g.IO.MouseDown[0])
+            {
+                if (!g.ActiveIdHasBeenEdited)
+                {
+                    const float mouse_abs_pos = g.IO.MousePos[axis];
+                    clicked_t = (slider_usable_sz > 0.0f) ? ImClamp((mouse_abs_pos - slider_usable_pos_min) / slider_usable_sz, 0.0f, 1.0f) : 0.0f;
+                    if (axis == ImGuiAxis_Y)
+                        clicked_t = 1.0f - clicked_t;
+                    set_new_value = true;
+                }
+                ClearActiveID();
+            }
+            else if (vertical_scroll_gesture)
             {
                 ClearActiveID();
             }
-            else
+            else if (!hold_value)
             {
                 const float mouse_abs_pos = g.IO.MousePos[axis];
                 clicked_t = (slider_usable_sz > 0.0f) ? ImClamp((mouse_abs_pos - slider_usable_pos_min) / slider_usable_sz, 0.0f, 1.0f) : 0.0f;

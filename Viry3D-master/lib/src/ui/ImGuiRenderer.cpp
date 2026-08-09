@@ -57,11 +57,29 @@ namespace Viry3D
         io.KeyMap[ImGuiKey_Z] = (int) KeyCode::Z;
         io.IniFilename = nullptr;
         
-        // CJK-capable UI font so the Chinese category names render
+        // CJK-capable UI font so the Chinese category names render; 28px so
+        // text stays crisp and readable on Retina (2x) displays
         String font_path = Engine::Instance()->GetDataPath() + "/font/PingFangSC.ttf";
         if (File::Exist(font_path))
         {
-            io.Fonts->AddFontFromFileTTF(font_path.CString(), 16, nullptr, io.Fonts->GetGlyphRangesChineseSimplifiedCommon());
+            // the common CJK range plus extra characters the ImGui "common"
+            // set lacks: circled digits for 眼皮形状①/② and the less-common
+            // Hanzi used by the HS category tables (颊轴瞳弧髋臀踝骼) —
+            // missing glyphs would render as '?'. Static storage: the atlas
+            // reads the pointer at build time, not at AddFont time.
+            static ImVector<ImWchar> s_glyph_ranges;
+            if (s_glyph_ranges.empty())
+            {
+                ImFontGlyphRangesBuilder builder;
+                builder.AddRanges(io.Fonts->GetGlyphRangesChineseSimplifiedCommon());
+                for (ImWchar c = 0x2460; c <= 0x2473; ++c)  // ①..⑳
+                {
+                    builder.AddChar(c);
+                }
+                builder.AddText(u8"颊轴瞳弧髋臀踝骼");
+                builder.BuildRanges(&s_glyph_ranges);
+            }
+            io.Fonts->AddFontFromFileTTF(font_path.CString(), 28, nullptr, s_glyph_ranges.Data);
         }
     }
 
@@ -91,6 +109,11 @@ namespace Viry3D
         const auto& pos = Input::GetMousePosition();
         io.MousePos = ImVec2(pos.x, Engine::Instance()->GetHeight() - pos.y - 1);
         io.MouseWheel += Input::GetMouseScrollWheel();
+        // trackpad two-finger scroll doubles as panel scrolling: the scene
+        // ignores it while the pointer is over a window (WantCaptureMouse),
+        // and ImGui turns it into list scrolling here. The wheel is in
+        // "notch" units (~200 device px each at the current UI scale)
+        io.MouseWheel += Input::GetGesturePan().y / 200.0f;
         
         // key
         io.KeyCtrl = Input::GetKey(KeyCode::LeftControl) || Input::GetKey(KeyCode::RightControl);

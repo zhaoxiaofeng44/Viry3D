@@ -4,6 +4,7 @@
 #include "avatar/BoneShapeDriver.h"
 #include "ui/ImGuiRenderer.h"
 #include "imgui/imgui.h"
+#include "imgui/imgui_internal.h"  // ClearActiveID for drag-scroll steal
 #include "json/json.h"
 #include "container/Map.h"
 #include <cstdlib>
@@ -648,6 +649,15 @@ namespace Viry3D
             imgui->SetDrawAction([this]() { this->DrawUI(); });
             imgui->SetCamera(imgui_camera);
             m_imgui = imgui;
+
+            // chunkier widgets so the panel is usable with touch
+            ImGuiStyle& style = ImGui::GetStyle();
+            style.FramePadding = ImVec2(10.0f, 6.0f);
+            style.ItemSpacing = ImVec2(10.0f, 8.0f);
+            style.ItemInnerSpacing = ImVec2(8.0f, 6.0f);
+            style.GrabMinSize = 26.0f;
+            style.ScrollbarSize = 24.0f;
+            style.TouchExtraPadding = ImVec2(4.0f, 4.0f);
         }
 
         void DrawShapeSection(BoneShapeDriver* driver, bool broadcast_body)
@@ -769,10 +779,71 @@ namespace Viry3D
 
         void DrawUI()
         {
-            ImGui::SetNextWindowPos(ImVec2(10, 10), ImGuiCond_FirstUseEver);
-            ImGui::SetNextWindowSize(ImVec2(380, 640), ImGuiCond_FirstUseEver);
-            ImGui::Begin("Character Creator");
+            const float panel_w = 880.0f;  // ImGui units are device pixels here (440pt)
+            const float win_w = (float) Engine::Instance()->GetWidth();
+            const float win_h = (float) Engine::Instance()->GetHeight();
 
+            if (!m_show_panel)
+            {
+                // collapsed: a thin rail pinned to the right edge with a
+                // reopen button on top (same placement scheme as the panel)
+                ImGui::SetNextWindowPos(ImVec2(win_w - 60.0f, 0.0f), ImGuiCond_Always);
+                ImGui::SetNextWindowSize(ImVec2(60.0f, win_h), ImGuiCond_Always);
+                ImGui::Begin(u8"##panel_toggle", nullptr,
+                             ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize |
+                             ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoCollapse |
+                             ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse);
+                if (ImGui::Button(u8"面板", ImVec2(44.0f, 44.0f)))
+                {
+                    m_show_panel = true;
+                }
+                ImGui::End();
+                return;
+            }
+
+            // control panel pinned to the right edge, full window height
+            ImGui::SetNextWindowPos(ImVec2(win_w - panel_w, 0.0f), ImGuiCond_Always);
+            ImGui::SetNextWindowSize(ImVec2(panel_w, win_h), ImGuiCond_Always);
+            ImGui::Begin(u8"捏人工具", nullptr, ImGuiWindowFlags_NoCollapse);
+
+            // drag-to-scroll: a vertical-dominant drag anywhere on the panel
+            // scrolls the list. Widgets that grabbed the press (slider grab,
+            // button, tab) are released to the gesture; the slider's press
+            // dead-zone (patched SliderBehaviorT) keeps values from smearing.
+            // Presses on the scrollbar itself keep their native behavior.
+            ImGuiIO& io = ImGui::GetIO();
+            if (ImGui::IsWindowHovered() && io.MouseDown[0])
+            {
+                const float drag_dx = io.MousePos.x - io.MouseClickedPos[0].x;
+                const float drag_dy = io.MousePos.y - io.MouseClickedPos[0].y;
+                const float drag_adx = fabsf(drag_dx);
+                const float drag_ady = fabsf(drag_dy);
+                const float scrollbar_x0 = win_w - ImGui::GetStyle().ScrollbarSize - 4.0f;
+                const bool on_scrollbar = io.MouseClickedPos[0].x >= scrollbar_x0;
+                if (!on_scrollbar && drag_ady > 8.0f && drag_ady > drag_adx * 1.2f)
+                {
+                    if (ImGui::IsAnyItemActive())
+                    {
+                        ImGui::ClearActiveID();
+                    }
+                    ImGui::SetScrollY(ImGui::GetScrollY() - io.MouseDelta.y);
+                }
+            }
+            // TEMP scroll diagnostics, remove before release
+            if (getenv("AVATAR_SCROLL_DEBUG"))
+            {
+                ImGui::Text("hover=%d anyactive=%d dragging=%d scrollY=%.0f maxY=%.0f delta=%.1f,%.1f capture=%d",
+                            (int) ImGui::IsWindowHovered(), (int) ImGui::IsAnyItemActive(),
+                            (int) ImGui::IsMouseDragging(0), ImGui::GetScrollY(), ImGui::GetScrollMaxY(),
+                            ImGui::GetIO().MouseDelta.x, ImGui::GetIO().MouseDelta.y,
+                            (int) ImGui::GetIO().WantCaptureMouse);
+            }
+
+            if (ImGui::Button(u8"收起面板"))
+            {
+                m_show_panel = false;
+            }
+            ImGui::SameLine();
             ImGui::Text(u8"单指/左键: 旋转  双指滑动: 平移  捏合/滚轮: 缩放");
             ImGui::Separator();
 
@@ -900,6 +971,14 @@ namespace Viry3D
             m_camera_target.z = Mathf::Clamp(m_camera_target.z, -1.0f, 1.0f);
         }
 
+        // the UI occupies a fixed strip on the right edge: full panel when
+        // open, a thin rail when collapsed. Touch positions are device px.
+        bool IsPointOverUI(const Vector2& p) const
+        {
+            const float win_w = (float) Engine::Instance()->GetWidth();
+            return m_show_panel ? (p.x >= win_w - 880.0f) : (p.x >= win_w - 60.0f);
+        }
+
         void UpdateCamera()
         {
             // while the pointer is over an ImGui window (dragging a slider,
@@ -918,7 +997,10 @@ namespace Viry3D
                 switch (t.phase)
                 {
                     case TouchPhase::Began:
-                        if (ui_captures)
+                        // classify by position as well: the hover-based capture
+                        // flag lags a frame, which would misroute the first
+                        // touch on a touchscreen (no hover there at all)
+                        if (ui_captures || this->IsPointOverUI(t.position))
                         {
                             m_ui_fingers.Add(t.fingerId, true);
                         }
@@ -999,22 +1081,25 @@ namespace Viry3D
             }
 
             float wheel = Input::GetMouseScrollWheel();
-            if (wheel != 0.0f)
+            if (wheel != 0.0f && !ui_captures)
             {
                 m_camera_distance = Mathf::Clamp(m_camera_distance - wheel * 0.3f, 0.3f, 10.0f);
             }
 
             // trackpad gestures: two-finger scroll pans, pinch zooms
-            Vector2 gesture_pan = Input::GetGesturePan();
-            if (gesture_pan.x != 0.0f || gesture_pan.y != 0.0f)
+            if (!ui_captures)
             {
-                this->PanCamera(gesture_pan.x, gesture_pan.y);
-            }
-            float magnify = Input::GetGestureMagnify();
-            if (magnify != 0.0f)
-            {
-                m_camera_distance = Mathf::Clamp(
-                    m_camera_distance / (1.0f + magnify), 0.3f, 10.0f);
+                Vector2 gesture_pan = Input::GetGesturePan();
+                if (gesture_pan.x != 0.0f || gesture_pan.y != 0.0f)
+                {
+                    this->PanCamera(gesture_pan.x, gesture_pan.y);
+                }
+                float magnify = Input::GetGestureMagnify();
+                if (magnify != 0.0f)
+                {
+                    m_camera_distance = Mathf::Clamp(
+                        m_camera_distance / (1.0f + magnify), 0.3f, 10.0f);
+                }
             }
 
             Quaternion rotation = Quaternion::Euler(m_camera_rot);
@@ -1082,6 +1167,7 @@ namespace Viry3D
         float m_pinch_dist = 0.0f;
         int m_gesture_fingers = 0;
         bool m_gesture_valid = false;
+        bool m_show_panel = true;
         int m_spin_mode = 0;
         float m_spin_time = 0.0f;
         int m_frame = 0;

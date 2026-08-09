@@ -138,6 +138,12 @@ static int MacKeyCodeToViry3D(unsigned short keyCode) {
     return YES;
 }
 
+// respond to the click that activates the window instead of swallowing it —
+// otherwise the first click/drag after switching apps never reaches the UI
+- (BOOL)acceptsFirstMouse:(NSEvent*)event {
+    return YES;
+}
+
 - (void)keyDown:(NSEvent*)event {
     int key = MacKeyCodeToViry3D([event keyCode]);
     if (key >= 0 && !g_key[key]) {
@@ -199,6 +205,11 @@ static int MacKeyCodeToViry3D(unsigned short keyCode) {
 }
 
 - (void)scrollWheel:(NSEvent*)event {
+    // keep the pointer position fresh from gesture events too: hover state
+    // decides whether a gesture scrolls the panel or moves the scene
+    float scale = (float) self.window.backingScaleFactor;
+    g_mouse_position.x = (float) [event locationInWindow].x * scale;
+    g_mouse_position.y = (float) [event locationInWindow].y * scale;
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
     if (floor(NSAppKitVersionNumber) > NSAppKitVersionNumber10_6)
     {
@@ -207,7 +218,6 @@ static int MacKeyCodeToViry3D(unsigned short keyCode) {
             // trackpad two-finger scroll: precise deltas in points -> pan the
             // scene (in pixels to match the touch coordinate space; Y is
             // flipped so the model follows the fingers)
-            float scale = (float) self.window.backingScaleFactor;
             g_gesture_pan_x += (float) [event scrollingDeltaX] * scale;
             g_gesture_pan_y -= (float) [event scrollingDeltaY] * scale;
             return;
@@ -294,6 +304,9 @@ static int MacKeyCodeToViry3D(unsigned short keyCode) {
     m_engine = Engine::Create(window, window_width, window_height);
 
     [m_window makeFirstResponder:view];
+    // deliver mouse-moved events without a button held, so hover state (and
+    // therefore which side owns a gesture: panel vs scene) is always fresh
+    [m_window setAcceptsMouseMovedEvents:YES];
 
     m_frame_handler = [FrameHandler new];
     [m_frame_handler setViewController:self];

@@ -46,14 +46,57 @@ namespace Viry3D
 
         if (size >= 2 && bytes[0] == 0xFF && bytes[1] == 0xFE)
         {
-            // UTF-16LE: keep the ASCII range, which covers every delimiter and
-            // bone name. Non-ASCII category labels degrade to '?' rather than
-            // corrupting the row structure.
+            // UTF-16LE -> UTF-8 so the CJK category labels render instead of
+            // degrading to '?'; bone names are ASCII and pass through unchanged
             Vector<char> chars;
             for (int i = 2; i + 1 < size; i += 2)
             {
-                unsigned short unit = (unsigned short) (bytes[i] | (bytes[i + 1] << 8));
-                chars.Add((unit < 0x80) ? (char) unit : '?');
+                unsigned int unit = (unsigned int) (bytes[i] | (bytes[i + 1] << 8));
+                unsigned int cp;
+                if (unit >= 0xD800 && unit <= 0xDBFF && i + 3 < size)
+                {
+                    unsigned int low = (unsigned int) (bytes[i + 2] | (bytes[i + 3] << 8));
+                    if (low >= 0xDC00 && low <= 0xDFFF)
+                    {
+                        cp = 0x10000 + ((unit - 0xD800) << 10) + (low - 0xDC00);
+                        i += 2;
+                    }
+                    else
+                    {
+                        cp = 0xFFFD;
+                    }
+                }
+                else if (unit >= 0xDC00 && unit <= 0xDFFF)
+                {
+                    cp = 0xFFFD;  // lone low surrogate
+                }
+                else
+                {
+                    cp = unit;
+                }
+
+                if (cp < 0x80)
+                {
+                    chars.Add((char) cp);
+                }
+                else if (cp < 0x800)
+                {
+                    chars.Add((char) (0xC0 | (cp >> 6)));
+                    chars.Add((char) (0x80 | (cp & 0x3F)));
+                }
+                else if (cp < 0x10000)
+                {
+                    chars.Add((char) (0xE0 | (cp >> 12)));
+                    chars.Add((char) (0x80 | ((cp >> 6) & 0x3F)));
+                    chars.Add((char) (0x80 | (cp & 0x3F)));
+                }
+                else
+                {
+                    chars.Add((char) (0xF0 | (cp >> 18)));
+                    chars.Add((char) (0x80 | ((cp >> 12) & 0x3F)));
+                    chars.Add((char) (0x80 | ((cp >> 6) & 0x3F)));
+                    chars.Add((char) (0x80 | (cp & 0x3F)));
+                }
             }
             return chars.Size() > 0 ? String(&chars[0], chars.Size()) : String();
         }
