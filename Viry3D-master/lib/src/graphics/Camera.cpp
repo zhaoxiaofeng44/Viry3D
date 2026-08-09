@@ -430,8 +430,32 @@ namespace Viry3D
         SkinnedMeshRenderer* skin = dynamic_cast<SkinnedMeshRenderer*>(renderer);
 
         const auto& materials = renderer->GetMaterials();
+
+        // draw submeshes in material-queue order (stable), matching Unity's
+        // render-queue semantics: a single skinned mesh can mix opaque and
+        // transparent materials (e.g. face + eye decals), and the transparent
+        // layers must stack after the opaque ones regardless of slot order
+        Vector<int> order(materials.Size());
         for (int i = 0; i < materials.Size(); ++i)
         {
+            order[i] = i;
+        }
+        for (int i = 1; i < order.Size(); ++i)  // insertion sort keeps equal queues stable
+        {
+            int key = order[i];
+            int key_queue = materials[key] ? materials[key]->GetQueue() : 0;
+            int j = i - 1;
+            while (j >= 0 && (materials[order[j]] ? materials[order[j]]->GetQueue() : 0) > key_queue)
+            {
+                order[j + 1] = order[j];
+                --j;
+            }
+            order[j + 1] = key;
+        }
+
+        for (int order_index = 0; order_index < order.Size(); ++order_index)
+        {
+            int i = order[order_index];
             auto& material = materials[i];
             if (material)
             {

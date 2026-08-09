@@ -189,6 +189,8 @@ static void TouchUpdate(NSSet* touches, UIView* view) {
     
     UIView* view = [[View alloc] initWithFrame:CGRectMake(0, 0, window_width, window_height)];
     self.view = view;
+    // two-finger gestures (pinch zoom / midpoint pan) need every finger's events
+    self.view.multipleTouchEnabled = YES;
     
     m_engine = Engine::Create((__bridge void*) self.view.layer, window_width, window_height);
     

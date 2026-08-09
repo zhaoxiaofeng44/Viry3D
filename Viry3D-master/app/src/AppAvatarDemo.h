@@ -7,6 +7,7 @@
 #include "json/json.h"
 #include "container/Map.h"
 #include <cstdlib>
+#include <cstring>
 
 namespace Viry3D
 {
@@ -233,12 +234,16 @@ namespace Viry3D
             // a soft, slightly warm ambient so shadowed skin keeps detail
             Light::SetAmbientColor(Color(0.62f, 0.59f, 0.57f, 1));
 
-            // key light fixed at the character's upper-left-front
+            // key light at the character's upper-left-front; the offset is
+            // relative to the CAMERA (re-applied every frame in UpdateCamera)
+            // so the light stays put on screen while the view orbits, like a
+            // photographer's lamp carried with the camera
             auto light = GameObject::Create("")->AddComponent<Light>();
             light->GetTransform()->SetRotation(Quaternion::Euler(38, -35, 0));
             light->SetType(LightType::Directional);
             light->SetIntensity(0.75f);
             light->SetColor(Color(1.0f, 0.96f, 0.90f, 1));
+            m_key_light = light.get();
         }
 
         Part LoadPart(const String& name)
@@ -329,6 +334,71 @@ namespace Viry3D
                 this->ApplyPartCal(*p);
                 p->go->GetTransform()->SetLocalRotation(trs.rot);
                 p->go->GetTransform()->SetLocalScale(trs.scale);
+            }
+
+            // eye stack draw order: the head is ONE SkinnedMeshRenderer mixing
+            // opaque (face/teeth/socket) and transparent (white/iris/shadow/
+            // lash/brow) materials; the renderer now draws submeshes in
+            // material-queue order, so assign Unity-style queues to stack the
+            // eye layers: white base < iris < shadow decal < lash/brow
+            if (m_head.go)
+            {
+                auto queue_for = [](const String& n) -> int {
+                    const int G = (int) Shader::Queue::Geometry;
+                    if (n == "MatEyeWhite") return G + 1;
+                    if (n == "MatEyeBall") return G + 2;
+                    if (n == "MatEyeOut") return G + 3;
+                    if (n == "MatEyelash" || n == "MatEyebow") return G + 4;
+                    return -1;
+                };
+                auto smrs = m_head.go->GetComponentsInChildren<SkinnedMeshRenderer>();
+                for (auto& smr : smrs)
+                {
+                    auto mats = smr->GetMaterials();
+                    bool touched = false;
+                    for (auto& m : mats)
+                    {
+                        if (m)
+                        {
+                            int q = queue_for(m->GetName());
+                            if (q > 0)
+                            {
+                                m->SetQueue(q);
+                                touched = true;
+                            }
+                        }
+                    }
+                    if (touched)
+                    {
+                        smr->SetMaterials(mats);
+                    }
+                }
+
+                // TEMP isolation hook: AVATAR_EYE_DEBUG="EyeOut,EyeBag" nulls the
+                // matching material slots to single-layer screenshots. Remove
+                // before release.
+                const char* eye_debug = getenv("AVATAR_EYE_DEBUG");
+                if (eye_debug)
+                {
+                    for (auto& smr : smrs)
+                    {
+                        auto mats = smr->GetMaterials();
+                        bool touched = false;
+                        for (auto& m : mats)
+                        {
+                            if (!m) continue;
+                            if (strstr(eye_debug, m->GetName().CString()) != nullptr)
+                            {
+                                m = Ref<Material>();
+                                touched = true;
+                            }
+                        }
+                        if (touched)
+                        {
+                            smr->SetMaterials(mats);
+                        }
+                    }
+                }
             }
 
             FixZeroScales(m_root->GetTransform());
@@ -703,7 +773,7 @@ namespace Viry3D
             ImGui::SetNextWindowSize(ImVec2(380, 640), ImGuiCond_FirstUseEver);
             ImGui::Begin("Character Creator");
 
-            ImGui::Text("drag: orbit    wheel: zoom");
+            ImGui::Text(u8"单指/左键: 旋转  双指滑动: 平移  捏合/滚轮: 缩放");
             ImGui::Separator();
 
             if (ImGui::BeginTabBar("sections"))
@@ -817,49 +887,147 @@ namespace Viry3D
             ImGui::End();
         }
 
+        // grab-the-world pan in the camera plane
+        void PanCamera(float dx, float dy)
+        {
+            Quaternion rot = Quaternion::Euler(m_camera_rot);
+            float speed = m_camera_distance * 0.0008f;
+            m_camera_target = m_camera_target
+                - (rot * Vector3(1, 0, 0)) * dx * speed
+                - (rot * Vector3(0, 1, 0)) * dy * speed;
+            m_camera_target.x = Mathf::Clamp(m_camera_target.x, -1.0f, 1.0f);
+            m_camera_target.y = Mathf::Clamp(m_camera_target.y, 0.0f, 2.2f);
+            m_camera_target.z = Mathf::Clamp(m_camera_target.z, -1.0f, 1.0f);
+        }
+
         void UpdateCamera()
         {
-            // when the pointer is over an ImGui window (dragging a slider,
-            // clicking a tab), let the UI have the mouse instead of orbiting
+            // while the pointer is over an ImGui window (dragging a slider,
+            // clicking a tab), new gestures belong to the UI, not the scene
             bool ui_captures = false;
             if (ImGui::GetCurrentContext())
             {
                 ui_captures = ImGui::GetIO().WantCaptureMouse;
             }
-            if (ui_captures)
-            {
-                m_dragging = false;
-            }
-            else
-            {
-                if (Input::GetMouseButton(0))
-                {
-                    Vector3 pos = Input::GetMousePosition();
-                    if (m_dragging)
-                    {
-                        m_camera_rot.y -= (pos.x - m_last_mouse_pos.x) * 0.3f;
-                        m_camera_rot.x = Mathf::Clamp(
-                            m_camera_rot.x + (pos.y - m_last_mouse_pos.y) * 0.3f, -80.0f, 80.0f);
-                    }
-                    m_last_mouse_pos = pos;
-                    m_dragging = true;
-                }
-                else
-                {
-                    m_dragging = false;
-                }
 
-                float wheel = Input::GetMouseScrollWheel();
-                if (wheel != 0.0f)
+            // ingest this frame's touch events; on desktop a mouse drag also
+            // arrives here as a fingerId-0 touch, so one path covers both
+            for (int i = 0; i < Input::GetTouchCount(); ++i)
+            {
+                const Touch& t = Input::GetTouch(i);
+                switch (t.phase)
                 {
-                    m_camera_distance = Mathf::Clamp(m_camera_distance - wheel * 0.3f, 0.3f, 10.0f);
+                    case TouchPhase::Began:
+                        if (ui_captures)
+                        {
+                            m_ui_fingers.Add(t.fingerId, true);
+                        }
+                        else if (!m_fingers.Contains(t.fingerId))
+                        {
+                            m_fingers.Add(t.fingerId, t.position);
+                        }
+                        break;
+                    case TouchPhase::Moved:
+                    case TouchPhase::Stationary:
+                    {
+                        Vector2* pos = nullptr;
+                        if (m_fingers.TryGet(t.fingerId, &pos))
+                        {
+                            *pos = t.position;
+                        }
+                        break;
+                    }
+                    case TouchPhase::Ended:
+                    case TouchPhase::Cancelled:
+                        m_fingers.Remove(t.fingerId);
+                        m_ui_fingers.Remove(t.fingerId);
+                        break;
                 }
+            }
+
+            const int finger_count = m_fingers.Size();
+            if (finger_count != m_gesture_fingers)
+            {
+                // finger set changed: rebase so the next delta never jumps
+                m_gesture_fingers = finger_count;
+                m_gesture_valid = false;
+            }
+
+            if (finger_count == 1)
+            {
+                // single finger: orbit (shift+drag on desktop pans instead)
+                const Vector2& pos = m_fingers.begin()->second;
+                if (m_gesture_valid)
+                {
+                    float dx = pos.x - m_last_pos.x;
+                    float dy = pos.y - m_last_pos.y;
+                    bool pan = Input::GetKey(KeyCode::LeftShift) || Input::GetKey(KeyCode::RightShift);
+                    if (pan)
+                    {
+                        this->PanCamera(dx, dy);
+                    }
+                    else
+                    {
+                        m_camera_rot.y -= dx * 0.3f;
+                        m_camera_rot.x = Mathf::Clamp(m_camera_rot.x + dy * 0.3f, -80.0f, 80.0f);
+                    }
+                }
+                m_last_pos = pos;
+                m_gesture_valid = true;
+            }
+            else if (finger_count >= 2)
+            {
+                // two fingers: distance change zooms, midpoint movement pans
+                auto it = m_fingers.begin();
+                Vector2 p0 = it->second;
+                ++it;
+                Vector2 p1 = it->second;
+                Vector2 mid = (p0 + p1) * 0.5f;
+                float dist = (p1 - p0).Magnitude();
+                if (m_gesture_valid)
+                {
+                    if (dist > 1.0f && m_pinch_dist > 1.0f)
+                    {
+                        m_camera_distance = Mathf::Clamp(
+                            m_camera_distance * m_pinch_dist / dist, 0.3f, 10.0f);
+                    }
+                    this->PanCamera(mid.x - m_pinch_mid.x, mid.y - m_pinch_mid.y);
+                }
+                m_pinch_dist = dist;
+                m_pinch_mid = mid;
+                m_gesture_valid = true;
+            }
+
+            float wheel = Input::GetMouseScrollWheel();
+            if (wheel != 0.0f)
+            {
+                m_camera_distance = Mathf::Clamp(m_camera_distance - wheel * 0.3f, 0.3f, 10.0f);
+            }
+
+            // trackpad gestures: two-finger scroll pans, pinch zooms
+            Vector2 gesture_pan = Input::GetGesturePan();
+            if (gesture_pan.x != 0.0f || gesture_pan.y != 0.0f)
+            {
+                this->PanCamera(gesture_pan.x, gesture_pan.y);
+            }
+            float magnify = Input::GetGestureMagnify();
+            if (magnify != 0.0f)
+            {
+                m_camera_distance = Mathf::Clamp(
+                    m_camera_distance / (1.0f + magnify), 0.3f, 10.0f);
             }
 
             Quaternion rotation = Quaternion::Euler(m_camera_rot);
             m_camera->GetTransform()->SetRotation(rotation);
             m_camera->GetTransform()->SetPosition(
                 m_camera_target - rotation * Vector3(0, 0, m_camera_distance));
+
+            // key light follows the view so the lit side stays on screen
+            // upper-left however the camera orbits/pans
+            if (m_key_light)
+            {
+                m_key_light->GetTransform()->SetRotation(rotation * Quaternion::Euler(38, -35, 0));
+            }
         }
 
     public:
@@ -896,6 +1064,7 @@ namespace Viry3D
 
     private:
         Camera* m_camera = nullptr;
+        Light* m_key_light = nullptr;
         Ref<GameObject> m_root;
         Part m_body, m_head, m_top, m_bot, m_shoe, m_hair_f, m_hair_b;
         WeakRef<ImGuiRenderer> m_imgui;
@@ -904,8 +1073,15 @@ namespace Viry3D
         Vector3 m_camera_target = Vector3(0, 0.9f, 0);
         Vector3 m_camera_rot = Vector3(0, 180, 0);
         float m_camera_distance = 2.2f;
-        Vector3 m_last_mouse_pos;
-        bool m_dragging = false;
+        // active scene fingers (fingerId -> last position); fingers that began
+        // on the UI live in m_ui_fingers and never drive the camera
+        Map<int, Vector2> m_fingers;
+        Map<int, bool> m_ui_fingers;
+        Vector2 m_last_pos;
+        Vector2 m_pinch_mid;
+        float m_pinch_dist = 0.0f;
+        int m_gesture_fingers = 0;
+        bool m_gesture_valid = false;
         int m_spin_mode = 0;
         float m_spin_time = 0.0f;
         int m_frame = 0;

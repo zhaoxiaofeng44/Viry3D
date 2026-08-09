@@ -31,6 +31,11 @@ bool g_mouse_button_up[3];
 Viry3D::Vector3 g_mouse_position;
 bool g_mouse_button_held[3];
 float g_mouse_scroll_wheel = 0;
+// trackpad-style gestures: precise two-finger scroll pans, pinch magnifies;
+// accumulated by the platform frontend, consumed and reset once per frame
+float g_gesture_pan_x = 0;
+float g_gesture_pan_y = 0;
+float g_gesture_magnify = 0;
 static Viry3D::Vector<unsigned short> g_input_queue_characters;
 
 namespace Viry3D
@@ -58,6 +63,16 @@ namespace Viry3D
     float Input::GetMouseScrollWheel()
     {
         return g_mouse_scroll_wheel;
+    }
+
+    Vector2 Input::GetGesturePan()
+    {
+        return Vector2(g_gesture_pan_x, g_gesture_pan_y);
+    }
+
+    float Input::GetGestureMagnify()
+    {
+        return g_gesture_magnify;
     }
 
 	int Input::GetTouchCount()
@@ -98,7 +113,10 @@ namespace Viry3D
 	void Input::Update()
 	{
 		g_input_touches.Clear();
-		if (!g_input_touch_buffer.Empty())
+		// surface every queued touch event in the same frame: multi-touch
+		// gestures (pinch zoom / two-finger pan) need all fingers at once.
+		// single-touch consumers reading GetTouch(0) are unaffected
+		while (!g_input_touch_buffer.Empty())
 		{
 			g_input_touches.Add(g_input_touch_buffer.First());
 			g_input_touch_buffer.RemoveFirst();
@@ -109,6 +127,9 @@ namespace Viry3D
 		Memory::Zero(g_mouse_button_down, sizeof(g_mouse_button_down));
 		Memory::Zero(g_mouse_button_up, sizeof(g_mouse_button_up));
         g_mouse_scroll_wheel = 0;
+        g_gesture_pan_x = 0;
+        g_gesture_pan_y = 0;
+        g_gesture_magnify = 0;
 
         g_input_queue_characters.Clear();
 	}

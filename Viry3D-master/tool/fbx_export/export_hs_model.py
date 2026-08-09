@@ -239,6 +239,26 @@ def flat_normal_texture(out_dir, texture_cache):
     return rel
 
 
+def white_texture(out_dir, texture_cache):
+    """A 4x4 opaque white PNG + .tex sidecar.
+
+    Fallback albedo for materials that have no main texture in the Unity data
+    (teeth/tongue/socket shells): every ported shader samples u_texture, and an
+    unbound sampler reads back undefined data — all-white on some GPUs, dark
+    garbage on others. White keeps albedo = u_color.
+    """
+    if "_white_" in texture_cache:
+        return texture_cache["_white_"]
+    from PIL import Image
+    img = Image.new("RGB", (4, 4), (255, 255, 255))
+    img.save(os.path.join(out_dir, "white.png"))
+    vf.write_texture_info(os.path.join(out_dir, "white.png.tex"),
+                          "white", 4, 4, "%s/white.png" % ASSET_DIR)
+    rel = "%s/white.png.tex" % ASSET_DIR
+    texture_cache["_white_"] = rel
+    return rel
+
+
 def skin_params_for(mat_name):
     lowered = (mat_name or "").lower()
     for key, params in SKIN_PARAMS:
@@ -267,11 +287,22 @@ def build_material(mat_guid, materials, out_dir, material_cache, texture_cache):
         base_color = tuple(um.get("colors", {}).get("_Color") or um.get("colors", {}).get("_BaseColor") or [1.0, 1.0, 1.0, 1.0])
     else:
         base_color = (1.0, 1.0, 1.0, 1.0)
+    # MatTest is the eye-socket interior shell spanning the whole eye region and
+    # drawing last in slot order. The real "Eyes" shader composites the socket
+    # with cull-front + parallax; this simplified stack has the opaque-textured
+    # eye-white layer covering the same area, so the shell must not be visible —
+    # alpha 0 keeps it from blanketing the iris/white layers.
+    if um["name"] == "MatTest":
+        base_color = (base_color[0], base_color[1], base_color[2], 0.0)
     properties = [("u_color", vf.PROP_COLOR, base_color),
                   ("u_skin_params", vf.PROP_VECTOR, skin_params_for(um["name"]))]
 
     tex_info = um["textures"].get("_MainTex") or um["textures"].get("_BaseMap") or {}
     tex_rel = copy_texture(tex_info.get("asset", ""), out_dir, texture_cache)
+    if not tex_rel:
+        # no main texture in the Unity data (teeth/tongue/MatTest): bind white
+        # so the shader never samples an unbound u_texture (undefined readback)
+        tex_rel = white_texture(out_dir, texture_cache)
     if tex_rel:
         properties.append(("u_texture", vf.PROP_TEXTURE, tex_rel))
 

@@ -60,6 +60,10 @@ namespace Viry3D
 		static bool GetMouseButtonUp(int index);
 		static const Vector3& GetMousePosition();
         static float GetMouseScrollWheel();
+        // trackpad-style gestures: per-frame pan delta (two-finger scroll) and
+        // pinch magnification fraction; both zero when unsupported
+        static Vector2 GetGesturePan();
+        static float GetGestureMagnify();
         static void AddInputCharacter(unsigned short c);
         static const Vector<unsigned short>& GetInputQueueCharacters();
 	};

@@ -33,6 +33,9 @@ extern bool g_mouse_button_up[3];
 extern Vector3 g_mouse_position;
 extern bool g_mouse_button_held[3];
 extern float g_mouse_scroll_wheel;
+extern float g_gesture_pan_x;
+extern float g_gesture_pan_y;
+extern float g_gesture_magnify;
 
 struct MouseEvent
 {
@@ -196,19 +199,30 @@ static int MacKeyCodeToViry3D(unsigned short keyCode) {
 }
 
 - (void)scrollWheel:(NSEvent*)event {
-    float wheel_dy = 0.0;
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
-    if (floor(NSAppKitVersionNumber) > NSAppKitVersionNumber10_6) {
-        wheel_dy = [event scrollingDeltaY];
-        if ([event hasPreciseScrollingDeltas]) {
-            wheel_dy *= 0.1f;
-        }
-    } else
-#endif
+    if (floor(NSAppKitVersionNumber) > NSAppKitVersionNumber10_6)
     {
-        wheel_dy = [event deltaY];
+        if ([event hasPreciseScrollingDeltas])
+        {
+            // trackpad two-finger scroll: precise deltas in points -> pan the
+            // scene (in pixels to match the touch coordinate space; Y is
+            // flipped so the model follows the fingers)
+            float scale = (float) self.window.backingScaleFactor;
+            g_gesture_pan_x += (float) [event scrollingDeltaX] * scale;
+            g_gesture_pan_y -= (float) [event scrollingDeltaY] * scale;
+            return;
+        }
+        float wheel_dy = (float) [event scrollingDeltaY];
+        g_mouse_scroll_wheel = wheel_dy * 0.1f;
+        return;
     }
-    g_mouse_scroll_wheel = wheel_dy * 0.1f;
+#endif
+    g_mouse_scroll_wheel = (float) [event deltaY] * 0.1f;
+}
+
+- (void)magnifyWithEvent:(NSEvent*)event {
+    // trackpad pinch: magnification fraction per event -> zoom the scene
+    g_gesture_magnify += (float) [event magnification];
 }
 
 @end
